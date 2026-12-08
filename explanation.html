@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>解答・解説・出題者コメント | ヤマたの共通テスト風クイズ</title>
+  <meta name="description" content="にじさんじ共通テスト・ホロライブ共通テスト全12回の全体統計・問題画像・回答分布・詳細な解答解説と出題者コメント。">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ヤマたの共通テスト風クイズ">
+  <meta property="og:title" content="解答・解説・コメント | ヤマたの共通テスト風クイズ">
+  <meta property="og:description" content="全12回の全体統計・問題画像・各問の回答分布と解説、出題者コメントを掲載しています。">
+  <meta property="og:url" content="https://www.kyote-quiz.com/explanation.html">
+  <meta property="og:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="解答・解説・コメント | ヤマたの共通テスト風クイズ">
+  <meta name="twitter:description" content="全12回の全体統計・問題画像・各問の回答分布と解説、出題者コメントを掲載しています。">
+  <meta name="twitter:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">ヤマたの共通テスト風クイズ</a>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く">メニュー</button>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html">ホーム</a>
+        <a href="nijisanji.html">にじさんじ共通テスト</a>
+        <a href="hololive.html">ホロライブ共通テスト</a>
+        <a href="quiz.html">1問1答</a>
+        <a href="explanation.html" class="active">解答・解説</a>
+        <a href="retrospective.html">作者総振り返り</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-explain">
+    <div class="hero-framed-title">
+      <h1>解答・解説・コメント</h1>
+      <p class="hero-subtitle">全体統計・問題画像・各問の回答分布と解説を掲載しています</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="explain-controls">
+      <div class="control-group">
+        <label for="exam-select">表示する試験を選択：</label>
+        <select id="exam-select" class="exam-select"></select>
+      </div>
+      <div class="control-group">
+        <button type="button" id="toggle-all-btn" class="btn btn-outline btn-inline">解説をすべて開く</button>
+        <a id="back-to-series" href="nijisanji.html" class="btn btn-outline btn-inline">一覧へ戻る</a>
+      </div>
+    </div>
+
+    <section id="exam-overview" class="exam-overview"></section>
+
+    <section id="overall-stats-section" class="stats-card" style="display: none;"></section>
+
+    <section id="creator-comment-box" class="commentary-box">
+      <h2>出題者コメント（全体講評）</h2>
+      <p id="creator-comment-text"></p>
+    </section>
+
+    <nav id="quick-jump" class="quick-jump" style="display: none;" aria-label="問題番号ジャンプ"></nav>
+
+    <h2 class="section-heading">問題別 解答・解説</h2>
+    <section id="question-list" class="question-list"></section>
+  </main>
+
+  <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="問題画像の拡大表示">
+    <img id="lightbox-img" src="" alt="拡大画像">
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-label">note ：</span>
+        <a href="https://note.com/yamata0921" target="_blank" rel="noopener noreferrer">https://note.com/yamata0921</a>
+      </div>
+      <div class="footer-row">
+        <span class="footer-label">X　　：</span>
+        <a href="https://x.com/Yamata0921" target="_blank" rel="noopener noreferrer">x.com/Yamata0921</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="data/nijisanji-2026.js"></script>
+  <script src="data/nijisanji-2025.js"></script>
+  <script src="data/nijisanji-2024.js"></script>
+  <script src="data/nijisanji-2023.js"></script>
+  <script src="data/nijisanji-2022.js"></script>
+  <script src="data/nijisanji-2021.js"></script>
+  <script src="data/nijisanji-2020.js"></script>
+  <script src="data/nijisanji-moshi.js"></script>
+  <script src="data/hololive-2026.js"></script>
+  <script src="data/hololive-2025.js"></script>
+  <script src="data/hololive-2024.js"></script>
+  <script src="data/hololive-2023.js"></script>
+  <script>
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatExplanationHtml(str) {
+      return escapeHtml(str).replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a class="meta-link" style="margin-left: 0;" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const select = document.getElementById("exam-select");
+      const overviewEl = document.getElementById("exam-overview");
+      const statsEl = document.getElementById("overall-stats-section");
+      const commentTextEl = document.getElementById("creator-comment-text");
+      const quickJumpEl = document.getElementById("quick-jump");
+      const questionListEl = document.getElementById("question-list");
+      const backLink = document.getElementById("back-to-series");
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+
+      lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") lightbox.classList.remove("open");
+      });
+
+      const nijiGroup = document.createElement("optgroup");
+      nijiGroup.label = "にじさんじ共通テスト";
+      const holoGroup = document.createElement("optgroup");
+      holoGroup.label = "ホロライブ共通テスト";
+
+      EXAMS.forEach((exam) => {
+        const opt = document.createElement("option");
+        opt.value = exam.id;
+        const ym = String(exam.date || "").match(/(\d{4})年/);
+        opt.textContent = ym ? `${exam.title}（${ym[1]}）` : exam.title;
+        if (exam.series === "nijisanji") nijiGroup.appendChild(opt);
+        else holoGroup.appendChild(opt);
+      });
+      select.appendChild(nijiGroup);
+      select.appendChild(holoGroup);
+
+      let currentExamId = new URLSearchParams(window.location.search).get("exam");
+      if (!EXAMS.some((e) => e.id === currentExamId)) {
+        currentExamId = EXAMS[0].id;
+      }
+      select.value = currentExamId;
+
+      function renderOverallStats(stats) {
+        if (!stats || !stats.distribution || stats.distribution.length === 0) {
+          statsEl.style.display = "none";
+          return;
+        }
+        statsEl.style.display = "block";
+
+        // Map score -> row for 0..100
+        const byScore = new Map();
+        stats.distribution.forEach((d) => byScore.set(d.score, d));
+        const maxCount = Math.max(...stats.distribution.map((d) => d.count), 1);
+
+        // Build 0..100 vertical bars (left=0, right=100)
+        const barsHtml = [];
+        for (let s = 0; s <= 100; s++) {
+          const row = byScore.get(s);
+          const cnt = row ? row.count : 0;
+          const pctH = Math.max(cnt > 0 ? (cnt / maxCount) * 100 : 0, cnt > 0 ? 1.5 : 0);
+          barsHtml.push(`
+            <div class="hist-bar-slot" data-score="${s}" tabindex="0" aria-label="${s}点">
+              <div class="hist-bar" style="height: ${pctH.toFixed(1)}%;"></div>
+            </div>
+          `);
+        }
+
+        const avgPosPct = Math.min(100, Math.max(0, stats.average));
+
+        const tableRowsHtml = stats.distribution
+          .map(
+            (d) => `
+            <tr>
+              <td>${d.score}点</td>
+              <td>${d.rank.toLocaleString()}位</td>
+              <td>${d.count.toLocaleString()}人</td>
+              <td>${d.deviation.toFixed(1)}</td>
+              <td>上位 ${d.topPercent.toFixed(1)}%</td>
+            </tr>
+          `
+          )
+          .join("");
+
+        statsEl.innerHTML = `
+          <div class="stats-header">
+            <h2>全体統計・得点分布</h2>
+            ${stats.updatedAt ? `<span class="stats-updated">最終更新：${escapeHtml(stats.updatedAt)}</span>` : ""}
+          </div>
+
+          <div class="stats-summary-grid">
+            <div class="stats-kpi-group">
+              <div class="stats-kpi">
+                <span class="stats-kpi-label">回答者数</span>
+                <span class="stats-kpi-value">${stats.respondents.toLocaleString()}件</span>
+              </div>
+              <div class="stats-kpi">
+                <span class="stats-kpi-label">平均点</span>
+                <span class="stats-kpi-value">${stats.average.toFixed(1)}点</span>
+              </div>
+              ${(stats.extraHighlights || [])
+                .map(
+                  (h) => `
+                  <div class="stats-kpi">
+                    <span class="stats-kpi-label">注目データ</span>
+                    <span class="stats-kpi-value" style="font-size: 14px; font-weight: 700; color: #ffd57e;">${escapeHtml(h)}</span>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+
+            <div class="score-lookup">
+              <label for="my-score-input">自分の点数を確認：</label>
+              <input type="number" id="my-score-input" min="0" max="100" placeholder="例: 80">
+              <span id="my-score-result" class="score-lookup-result">点数を入力すると順位・偏差値を表示します</span>
+            </div>
+          </div>
+
+          <div class="histogram-wrap">
+            <div id="histogram-tooltip" class="histogram-tooltip">
+              棒グラフにカーソルを合わせる（またはタップする）と、その点数の人数・順位・偏差値が表示されます。
+            </div>
+            <div class="histogram-chart" id="histogram-chart">
+              ${barsHtml.join("")}
+              <div class="hist-avg-line" style="left: ${avgPosPct}%;">
+                <span class="hist-avg-label">平均 ${stats.average.toFixed(1)}点</span>
+              </div>
+            </div>
+            <div class="histogram-axis">
+              <span>0点</span>
+              <span>20点</span>
+              <span>40点</span>
+              <span>60点</span>
+              <span>80点</span>
+              <span>100点</span>
+            </div>
+          </div>
+
+          <details class="answer-details score-table-details">
+            <summary>得点別の順位・偏差値・上位% 一覧表を開く</summary>
+            <div class="score-table-wrap">
+              <table class="score-table">
+                <thead>
+                  <tr>
+                    <th>得点</th>
+                    <th>順位</th>
+                    <th>人数</th>
+                    <th>偏差値</th>
+                    <th>上位%</th>
+                  </tr>
+                </thead>
+                <tbody>${tableRowsHtml}</tbody>
+              </table>
+            </div>
+          </details>
+        `;
+
+        const tooltip = document.getElementById("histogram-tooltip");
+        const chart = document.getElementById("histogram-chart");
+        const scoreInput = document.getElementById("my-score-input");
+        const scoreResult = document.getElementById("my-score-result");
+
+        function findNearestRow(score) {
+          if (byScore.has(score)) return byScore.get(score);
+          // Find closest lower or higher score in distribution
+          let best = stats.distribution[0];
+          let minDiff = Infinity;
+          for (const d of stats.distribution) {
+            const diff = Math.abs(d.score - score);
+            if (diff < minDiff) {
+              minDiff = diff;
+              best = d;
+            }
+          }
+          return best;
+        }
+
+        function highlightScore(score, updateLookupText) {
+          chart.querySelectorAll(".hist-bar-slot.active").forEach((el) => el.classList.remove("active"));
+          const slot = chart.querySelector(`.hist-bar-slot[data-score="${score}"]`);
+          if (slot) slot.classList.add("active");
+
+          const row = byScore.get(score);
+          if (row) {
+            tooltip.innerHTML = `
+              <strong>${row.score}点</strong>
+              <span>人数：${row.count.toLocaleString()}人</span>
+              <span>順位：${row.rank.toLocaleString()}位</span>
+              <span>偏差値：${row.deviation.toFixed(1)}</span>
+              <span>上位 ${row.topPercent.toFixed(1)}%</span>
+            `;
+            if (updateLookupText) {
+              scoreResult.textContent = `${row.rank.toLocaleString()}位 / 偏差値 ${row.deviation.toFixed(1)} / 上位 ${row.topPercent.toFixed(1)}%`;
+            }
+          } else {
+            const near = findNearestRow(score);
+            tooltip.innerHTML = `<strong>${score}点</strong><span>該当データなし（近傍 ${near.score}点：偏差値 ${near.deviation.toFixed(1)}）</span>`;
+            if (updateLookupText) {
+              scoreResult.textContent = `該当データなし（参考 ${near.score}点：${near.rank.toLocaleString()}位 / 偏差値 ${near.deviation.toFixed(1)}）`;
+            }
+          }
+        }
+
+        chart.addEventListener("mouseover", (e) => {
+          const slot = e.target.closest(".hist-bar-slot");
+          if (slot) highlightScore(Number(slot.dataset.score), false);
+        });
+        chart.addEventListener("click", (e) => {
+          const slot = e.target.closest(".hist-bar-slot");
+          if (slot) {
+            const s = Number(slot.dataset.score);
+            scoreInput.value = s;
+            highlightScore(s, true);
+          }
+        });
+        scoreInput.addEventListener("input", () => {
+          const val = parseInt(scoreInput.value, 10);
+          if (isNaN(val) || val < 0 || val > 100) {
+            scoreResult.textContent = "0〜100の整数を入力してください";
+            return;
+          }
+          highlightScore(val, true);
+        });
+      }
+
+      function renderChoiceChart(choices) {
+        if (!choices || choices.length === 0) return "";
+        return `
+          <div class="explain-block-title">回答分布</div>
+          <div class="choice-chart">
+            ${choices
+              .map((c) => {
+                const widthPct = Math.max(0, Math.min(100, Number(c.percent) || 0));
+                return `
+                  <div class="choice-row ${c.correct ? "is-correct" : ""}">
+                    <div class="choice-label">
+                      ${c.correct ? '<span class="choice-correct-tag">正解</span>' : ""}
+                      <span>${escapeHtml(c.label)}</span>
+                    </div>
+                    <div class="choice-bar-track" aria-hidden="true">
+                      <div class="choice-bar-fill" style="width: ${widthPct}%;"></div>
+                    </div>
+                    <div class="choice-pct">${widthPct.toFixed(1)}%</div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderExam(examId) {
+        const exam = EXAMS.find((e) => e.id === examId) || EXAMS[0];
+        const detail = (window.EXAM_DETAILS && window.EXAM_DETAILS[exam.id]) || null;
+        const questions = detail ? detail.questions : exam.questions || [];
+        const stats = detail ? detail.stats : null;
+
+        currentExamId = exam.id;
+        document.title = `${exam.title} 解答・解説 | ヤマたの共通テスト風クイズ`;
+
+        backLink.href = exam.series === "hololive" ? "hololive.html" : "nijisanji.html";
+        backLink.textContent =
+          exam.series === "hololive" ? "ホロライブ一覧へ戻る" : "にじさんじ一覧へ戻る";
+
+        overviewEl.innerHTML = `
+          <div class="exam-thumb" style="margin-bottom: 0;">
+            <img src="${exam.image}" alt="${exam.title}">
+            ${exam.badge ? `<span class="exam-badge">${escapeHtml(exam.badge)}</span>` : ""}
+          </div>
+          <div>
+            <h2 style="font-family: var(--font-serif); font-size: 24px; margin-bottom: 6px;">${exam.title}</h2>
+            <div class="overview-stats">
+              <span class="stat-pill">公開日：${exam.date}</span>
+              <span class="stat-pill">想定時間：${exam.duration}</span>
+              <span class="stat-pill">回答総件数：${exam.responses}</span>
+              <span class="stat-pill">平均点：${exam.average}</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 6px;">
+              <strong>出題傾向：</strong>${exam.trend}
+            </p>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+              <strong>テスト範囲：</strong>${exam.scope}
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              ${
+                detail
+                  ? `<a class="btn btn-accent btn-inline" href="quiz.html?exam=${encodeURIComponent(exam.id)}">ページ内で解く（1問1答）</a>`
+                  : ""
+              }
+              <a class="btn btn-solid btn-inline" href="${exam.formUrl}" target="_blank" rel="noopener noreferrer">
+                受験はこちら（Googleフォーム）
+              </a>
+            </div>
+          </div>
+        `;
+
+        renderOverallStats(stats);
+
+        commentTextEl.textContent = exam.creatorComment || "（講評は準備中です）";
+
+        // Group consecutive questions that share the same preceding image(s)
+        const groups = [];
+        const qNumToCardId = {};
+        questions.forEach((q, idx) => {
+          const numId = q.qNum != null ? q.qNum : idx + 1;
+          const item = { q, numId };
+          if ((q.images && q.images.length > 0) || groups.length === 0) {
+            groups.push({
+              images: q.images || [],
+              items: [item]
+            });
+          } else {
+            groups[groups.length - 1].items.push(item);
+          }
+          qNumToCardId[numId] = `q-${groups[groups.length - 1].items[0].numId}`;
+        });
+
+        // Quick jump pills for exams with many questions (always jump to top of the section card)
+        if (questions.length >= 5) {
+          quickJumpEl.style.display = "block";
+          quickJumpEl.innerHTML = `
+            <div class="quick-jump-label">解答番号へジャンプ（全${questions.length}問）</div>
+            <div class="quick-jump-grid">
+              ${questions
+                .map((q, idx) => {
+                  const num = q.qNum != null ? q.qNum : idx + 1;
+                  const targetId = qNumToCardId[num] || `q-${num}`;
+                  const label = q.displayNum || num;
+                  return `<a class="jump-pill" href="#${targetId}">${label}</a>`;
+                })
+                .join("")}
+            </div>
+          `;
+        } else {
+          quickJumpEl.style.display = "none";
+        }
+
+        function formatAnswerNumLabel(q, numId) {
+          if (q.displayNum) return `解答番号 ${q.displayNum}`;
+          if (q.qNum != null) return `解答番号 ${q.qNum}`;
+          return String(q.number || `解答番号 ${numId}`);
+        }
+
+        function renderQuestionDetailBlock(q, numId, isGrouped) {
+          const baseBadgesHtml = [
+            q.answer ? `<span class="badge badge-answer">正解：${escapeHtml(q.answer)}</span>` : "",
+            q.points ? `<span class="badge badge-points">配点：${escapeHtml(q.points)}</span>` : "",
+            q.accuracy ? `<span class="badge badge-accuracy">正答率：${escapeHtml(q.accuracy)}</span>` : ""
+          ]
+            .filter(Boolean)
+            .join("");
+
+          const extraBadgesHtml = (q.extraMetrics || [])
+            .map((m) => `<span class="badge badge-oshi">${escapeHtml(m)}</span>`)
+            .join("");
+
+          const hasDist = q.choices && q.choices.length > 0;
+          const qLabel = formatAnswerNumLabel(q, numId);
+          const summaryLabel = isGrouped
+            ? `${qLabel} の${hasDist ? "解答・解説・回答分布" : "解答・解説"}を表示する`
+            : `${hasDist ? "解答・解説・回答分布" : "解答・解説"}を表示する`;
+
+          return `
+            ${q.summary ? `<p class="question-summary">${escapeHtml(q.summary)}</p>` : ""}
+            <details class="answer-details">
+              <summary>${escapeHtml(summaryLabel)}</summary>
+              <div class="answer-content">
+                ${baseBadgesHtml ? `<div class="question-badges">${baseBadgesHtml}</div>` : ""}
+                ${extraBadgesHtml ? `<div class="question-badges">${extraBadgesHtml}</div>` : ""}
+                ${renderChoiceChart(q.choices)}
+                <div class="explain-block-title">解説</div>
+                <p class="explain-text">${formatExplanationHtml(q.explanation)}</p>
+                ${
+                  q.method
+                    ? `<div class="method-box"><strong>解法・必要な知識</strong>${escapeHtml(q.method)}</div>`
+                    : ""
+                }
+                ${
+                  q.note
+                    ? `<div class="creator-note"><strong>作者コメント</strong>${escapeHtml(q.note)}</div>`
+                    : ""
+                }
+              </div>
+            </details>
+          `;
+        }
+
+        questionListEl.innerHTML = groups
+          .map((group) => {
+            const isGrouped = group.items.length > 1;
+            const firstItem = group.items[0];
+            const lastItem = group.items[group.items.length - 1];
+
+            const nums = group.items.map((it) => it.numId);
+            const fallbackTitle = isGrouped
+              ? nums.length === 2
+                ? `問${nums[0]}・${nums[1]}`
+                : `問${nums[0]}〜${nums[nums.length - 1]}`
+              : firstItem.q.number || `問${firstItem.numId}`;
+            const cardTitle = firstItem.q.sectionTitle || fallbackTitle;
+            const ansRangeTag = isGrouped
+              ? nums.length === 2
+                ? `解答番号 ${nums[0]}・${nums[1]}`
+                : `解答番号 ${nums[0]}〜${nums[nums.length - 1]}`
+              : firstItem.q.theme
+              ? `${firstItem.q.theme}（解答番号 ${firstItem.q.displayNum || firstItem.numId}）`
+              : `解答番号 ${firstItem.q.displayNum || firstItem.numId}`;
+            const cardTag = ansRangeTag;
+
+            const imagesHtml =
+              group.images.length > 0
+                ? `<div class="question-images">
+                    ${group.images
+                      .map(
+                        (src) => `
+                        <div class="question-image-frame" data-zoom-src="${escapeHtml(src)}" title="クリックで拡大">
+                          <img src="${escapeHtml(src)}" alt="${escapeHtml(cardTitle)} 問題画像">
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>`
+                : "";
+
+            const bodyInnerHtml = isGrouped
+              ? `<div class="sub-question-list">
+                  ${group.items
+                    .map(
+                      ({ q, numId }) => `
+                      <div class="sub-question-item">
+                        <div class="sub-question-header">
+                          <h4 class="sub-question-title">${escapeHtml(formatAnswerNumLabel(q, numId))}</h4>
+                          ${q.theme ? `<span class="question-tag">${escapeHtml(q.theme)}</span>` : ""}
+                        </div>
+                        ${renderQuestionDetailBlock(q, numId, true)}
+                      </div>
+                    `
+                    )
+                    .join("")}
+                </div>`
+              : renderQuestionDetailBlock(firstItem.q, firstItem.numId, false);
+
+            return `
+              <article class="question-card" id="q-${firstItem.numId}">
+                <div class="question-header">
+                  <h3 class="question-title">${escapeHtml(cardTitle)}</h3>
+                  ${cardTag ? `<span class="question-tag">${escapeHtml(cardTag)}</span>` : ""}
+                </div>
+                <div class="question-body">
+                  ${imagesHtml}
+                  ${bodyInnerHtml}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Accurate jump-pill scrolling (handles any images still decoding)
+        quickJumpEl.querySelectorAll(".jump-pill").forEach((pill) => {
+          pill.addEventListener("click", (e) => {
+            const href = pill.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+            const targetEl = document.getElementById(href.slice(1));
+            if (!targetEl) return;
+            e.preventDefault();
+            const doJump = () => {
+              const header = document.querySelector(".site-header");
+              const headerH = header ? header.offsetHeight : 58;
+              const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerH - 16);
+              window.scrollTo({ top, behavior: "smooth" });
+            };
+            const pendingImgs = Array.from(questionListEl.querySelectorAll("img")).filter((im) => !im.complete);
+            if (pendingImgs.length === 0) {
+              doJump();
+            } else {
+              doJump();
+              let done = 0;
+              pendingImgs.forEach((im) => {
+                im.addEventListener(
+                  "load",
+                  () => {
+                    done++;
+                    if (done === pendingImgs.length) doJump();
+                  },
+                  { once: true }
+                );
+              });
+            }
+          });
+        });
+
+        // Lightbox binding
+        questionListEl.querySelectorAll(".question-image-frame").forEach((frame) => {
+          frame.addEventListener("click", () => {
+            lightboxImg.src = frame.dataset.zoomSrc;
+            lightbox.classList.add("open");
+          });
+        });
+
+        toggleAllBtn.textContent = "解説をすべて開く";
+      }
+
+      select.addEventListener("change", () => {
+        const nextId = select.value;
+        const url = new URL(window.location.href);
+        url.searchParams.set("exam", nextId);
+        history.replaceState(null, "", url.toString());
+        renderExam(nextId);
+      });
+
+      toggleAllBtn.addEventListener("click", () => {
+        const allDetails = Array.from(questionListEl.querySelectorAll("details"));
+        const anyClosed = allDetails.some((d) => !d.open);
+        allDetails.forEach((d) => {
+          d.open = anyClosed;
+        });
+        toggleAllBtn.textContent = anyClosed ? "解説をすべて閉じる" : "解説をすべて開く";
+      });
+
+      renderExam(currentExamId);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホロライブ共通テスト | ヤマたの共通テスト風クイズ</title>
+  <meta name="description" content="女性VTuberグループ「ホロライブ」の共通テスト風クイズ（2023〜2026年）全4回の受験リンク・1問1答・解答解説一覧。">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ヤマたの共通テスト風クイズ">
+  <meta property="og:title" content="ホロライブ共通テスト | ヤマたの共通テスト風クイズ">
+  <meta property="og:description" content="ホロライブ共通テスト（2023〜2026年）全4回の受験リンク・1問1答・解答解説一覧。">
+  <meta property="og:url" content="https://www.kyote-quiz.com/hololive.html">
+  <meta property="og:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ホロライブ共通テスト | ヤマたの共通テスト風クイズ">
+  <meta name="twitter:description" content="ホロライブ共通テスト（2023〜2026年）全4回の受験リンク・1問1答・解答解説一覧。">
+  <meta name="twitter:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">ヤマたの共通テスト風クイズ</a>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く">メニュー</button>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html">ホーム</a>
+        <a href="nijisanji.html">にじさんじ共通テスト</a>
+        <a href="hololive.html" class="active">ホロライブ共通テスト</a>
+        <a href="quiz.html">1問1答</a>
+        <a href="explanation.html">解答・解説</a>
+        <a href="retrospective.html">作者総振り返り</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-hololive">
+    <div class="hero-framed-title">
+      <h1>ホロライブ共通テスト</h1>
+    </div>
+  </section>
+
+  <main>
+    <div class="notice-bar">
+      <button type="button" id="notice-open-btn" class="btn btn-outline">
+        最終回のお知らせ　2026.01.17
+      </button>
+    </div>
+
+    <div class="series-lead">
+      <p>カバー株式会社が運営する女性VTuberグループ「ホロライブ」に関するクイズです。</p>
+      <p>主に所属タレントのプロフィール、配信内容、ライブ・音楽活動が問われる問題を出題しています。</p>
+      <p>2023年の公開以来、毎年数名のホロメン本人回答をいただいております。</p>
+      <a href="https://www.youtube.com/playlist?list=PLqbRcHDqLnupQ_s5eve7GDp_IewmX7zoH" class="btn-youtube-playlist" target="_blank" rel="noopener noreferrer">
+        <span class="yt-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>
+        <span>ホロメン本人様回答配信（YouTube 再生リスト）</span>
+        <span class="yt-ext-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <section id="latest" class="exam-grid" aria-label="ホロライブ共通テスト一覧"></section>
+  </main>
+
+  <div id="notice-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <div class="modal-dialog">
+      <h3 id="notice-title">最終回のお知らせ（2026.01.17）</h3>
+      <p>
+        いつも「ヤマたの共通テスト風クイズ」を受験・応援いただきありがとうございます。<br>
+        2026年1月17日公開の試験をもって、本シリーズは最終回となります。<br>
+        これまでの過去問や解答・解説は引き続き本サイトにてお楽しみいただけます。
+      </p>
+      <button type="button" id="notice-close-btn" class="btn btn-outline btn-inline">閉じる</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-label">note ：</span>
+        <a href="https://note.com/yamata0921" target="_blank" rel="noopener noreferrer">https://note.com/yamata0921</a>
+      </div>
+      <div class="footer-row">
+        <span class="footer-label">X　　：</span>
+        <a href="https://x.com/Yamata0921" target="_blank" rel="noopener noreferrer">x.com/Yamata0921</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const mainGrid = document.getElementById("latest");
+      const holoExams = EXAMS.filter((e) => e.series === "hololive");
+      mainGrid.innerHTML = holoExams.map(renderExamCard).join("");
+    });
+  </script>
+</body>
+</html>

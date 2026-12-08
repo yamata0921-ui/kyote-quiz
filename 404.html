@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 ページが見つかりません | ヤマたの共通テスト風クイズ</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      --font-sans: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: #f0f0f0;
+      background-color: #2c2c2c;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .err-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .err-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .err-brand:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .err-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5fa8f0, #f4978e);
+    }
+
+    .err-paper {
+      position: relative;
+      width: 100%;
+      background: #fdfcf9;
+      color: #1c1c1e;
+      border-radius: 6px;
+      padding: 40px 44px 34px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.52),
+        0 0 0 1px rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    .err-paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #5fa8f0 0%, #4fc3f7 25%, #7ed186 50%, #f2cf66 75%, #f4978e 100%);
+    }
+
+    .err-paper-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 2.5px solid #1e1e20;
+    }
+
+    .err-section-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #141416;
+    }
+
+    .err-answer-boxes {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #222222;
+    }
+
+    .err-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      height: 32px;
+      padding: 0 14px;
+      border: 2.5px solid #181818;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .err-prompt {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 2;
+      color: #1f1f22;
+      margin-bottom: 26px;
+    }
+
+    .err-prompt-sub {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: #62626a;
+      margin-top: 10px;
+    }
+
+    .err-inline-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 50px;
+      height: 26px;
+      padding: 0 7px;
+      margin: 0 4px;
+      border: 2px solid #181818;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      vertical-align: middle;
+      background: #ffffff;
+    }
+
+    .err-choices {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .err-choice-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border: 1.5px solid #ceccc4;
+      border-radius: 5px;
+      background: #ffffff;
+      color: #1c1c1e;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .err-choice-link:hover {
+      border-color: #2c4a78;
+      background: #f1f6fd;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(44, 74, 120, 0.15);
+    }
+
+    .err-choice-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #222222;
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .err-choice-link:hover .err-choice-num {
+      background: #2c4a78;
+      border-color: #2c4a78;
+      color: #ffffff;
+    }
+
+    .err-choice-arrow {
+      margin-left: auto;
+      font-size: 14px;
+      color: #888;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .err-choice-link:hover .err-choice-arrow {
+      color: #2c4a78;
+      transform: translateX(3px);
+    }
+
+    .err-paper-foot {
+      padding-top: 16px;
+      border-top: 1px dashed #cac8bf;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      font-size: 13px;
+      color: #5c5c64;
+    }
+
+    .err-sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .err-sub-links a {
+      color: #2c4a78;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(44, 74, 120, 0.35);
+      padding-bottom: 1px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .err-sub-links a:hover {
+      color: #162a47;
+      border-bottom-color: #162a47;
+    }
+
+    .err-domain {
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 24px 14px;
+      }
+
+      .err-paper {
+        padding: 28px 20px 24px;
+      }
+
+      .err-section-title {
+        font-size: 21px;
+      }
+
+      .err-choices {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="err-container">
+    <a href="/index.html" class="err-brand" data-page="index.html">
+      <span class="err-brand-dot" aria-hidden="true"></span>
+      <span>ヤマたの共通テスト風クイズ</span>
+    </a>
+
+    <article class="err-paper" aria-labelledby="err-heading">
+      <div class="err-paper-top">
+        <h1 id="err-heading" class="err-section-title">第 404 問</h1>
+        <div class="err-answer-boxes" aria-label="エラーコード404">
+          <span>（解答番号</span>
+          <span class="err-box">404</span>
+          <span>）</span>
+        </div>
+      </div>
+
+      <div class="err-prompt">
+        <p>
+          <strong>問 1</strong>　お探しのページが見つかりませんでした。アクセスされた URL は、サイトのリニューアルに伴い変更されたか、すでに移動・削除された可能性があります。このとき、次に進むべきページとして最も適当なものを、次の <strong>①〜④</strong> のうちから一つ選べ。<span class="err-inline-box">404</span>
+        </p>
+        <p class="err-prompt-sub">※ どの選択肢を選んでも正解です。</p>
+      </div>
+
+      <ul class="err-choices">
+        <li>
+          <a href="/index.html" class="err-choice-link" data-page="index.html">
+            <span class="err-choice-num">1</span>
+            <span>ホームへ戻る</span>
+            <span class="err-choice-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="/nijisanji.html" class="err-choice-link" data-page="nijisanji.html">
+            <span class="err-choice-num">2</span>
+            <span>にじさんじ共通テスト一覧</span>
+            <span class="err-choice-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="/hololive.html" class="err-choice-link" data-page="hololive.html">
+            <span class="err-choice-num">3</span>
+            <span>ホロライブ共通テスト一覧</span>
+            <span class="err-choice-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="/quiz.html" class="err-choice-link" data-page="quiz.html">
+            <span class="err-choice-num">4</span>
+            <span>1問1答モードで遊ぶ</span>
+            <span class="err-choice-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="err-paper-foot">
+        <span>その他のページ：</span>
+        <div class="err-sub-links">
+          <a href="/explanation.html" data-page="explanation.html">解答・解説を見る</a>
+          <a href="/retrospective.html" data-page="retrospective.html">作者総振り返りを読む</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="err-domain">www.kyote-quiz.com</div>
+  </main>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      document.querySelectorAll("a[data-page]").forEach((a) => {
+        a.setAttribute("href", "./" + a.dataset.page);
+      });
+    }
+  </script>
+</body>
+</html>

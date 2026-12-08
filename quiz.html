@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ページ内で解く（1問1答） | ヤマたの共通テスト風クイズ</title>
+  <meta name="description" content="にじさんじ共通テスト・ホロライブ共通テスト全12回を、ページ内で1問ずつ解いて即座に正誤判定と解説を確認できる1問1答モード。">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ヤマたの共通テスト風クイズ">
+  <meta property="og:title" content="1問1答モード | ヤマたの共通テスト風クイズ">
+  <meta property="og:description" content="にじさんじ・ホロライブ共通テスト全12回を1問ずつ回答して、その場で正誤判定と解説・結果サマリーを確認できます。">
+  <meta property="og:url" content="https://www.kyote-quiz.com/quiz.html">
+  <meta property="og:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1問1答モード | ヤマたの共通テスト風クイズ">
+  <meta name="twitter:description" content="にじさんじ・ホロライブ共通テスト全12回を1問ずつ回答して、その場で正誤判定と解説・結果サマリーを確認できます。">
+  <meta name="twitter:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">ヤマたの共通テスト風クイズ</a>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く">メニュー</button>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html">ホーム</a>
+        <a href="nijisanji.html">にじさんじ共通テスト</a>
+        <a href="hololive.html">ホロライブ共通テスト</a>
+        <a href="quiz.html" class="active">1問1答</a>
+        <a href="explanation.html">解答・解説</a>
+        <a href="retrospective.html">作者総振り返り</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-quiz">
+    <div class="hero-framed-title">
+      <h1>1問1答モード</h1>
+      <p class="hero-subtitle">1問ずつ回答して、その場で正誤判定と解説を確認できます</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1問1答トップページ（試験選択） -->
+    <div id="quiz-top-view" style="display: none;">
+      <p class="intro-text" style="margin-bottom: 32px;">
+        受験したい試験を選択すると、ページ内で1問ずつ回答してその場で正誤判定と解説を確認できます。<br>
+        回答の進捗はブラウザに自動保存されるため、途中から再開することも可能です。<br>
+        <span style="font-size: 13px; color: var(--text-muted);">※ 1問1答モードでの回答内容は外部に送信されず、全体統計や正答率には集計されません。</span>
+      </p>
+
+      <h2 class="section-heading" style="margin-top: 0;">にじさんじ共通テスト</h2>
+      <div id="quiz-top-niji" class="quiz-top-grid"></div>
+
+      <h2 class="section-heading">ホロライブ共通テスト</h2>
+      <div id="quiz-top-holo" class="quiz-top-grid"></div>
+    </div>
+
+    <!-- 1問1答 プレイ画面 -->
+    <div id="quiz-play-view" style="display: none;">
+      <div class="explain-controls">
+        <div class="control-group">
+          <label for="exam-select">挑戦する試験を選択：</label>
+          <select id="exam-select" class="exam-select"></select>
+        </div>
+        <div class="control-group">
+          <button type="button" id="back-to-top-view-btn" class="btn btn-outline btn-inline">1問1答トップへ</button>
+          <button type="button" id="reset-btn" class="btn btn-outline btn-inline">最初からやり直す</button>
+          <a id="to-explain-link" href="explanation.html" class="btn btn-outline btn-inline">解説一覧へ</a>
+        </div>
+      </div>
+
+      <nav class="quiz-nav-card" aria-label="問題移動パレット">
+        <div class="quiz-nav-top">
+          <div class="quiz-nav-heading-group">
+            <span style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">解答番号を選択</span>
+            <div id="quiz-status-pills" class="quiz-score-pills"></div>
+          </div>
+          <div class="quiz-nav-legend">
+            <span class="legend-item"><span class="legend-dot unanswered"></span>未回答</span>
+            <span class="legend-item"><span class="legend-dot correct"></span>正解</span>
+            <span class="legend-item"><span class="legend-dot incorrect"></span>不正解</span>
+          </div>
+        </div>
+        <div id="quiz-nav-grid" class="quiz-nav-grid"></div>
+      </nav>
+
+      <details id="quiz-cover-section" class="quiz-cover-card" open>
+        <summary>
+          <span id="quiz-cover-title">表紙・注意事項</span>
+          <span id="quiz-cover-hint" class="quiz-cover-toggle-hint">クリックで非表示 ▲</span>
+        </summary>
+        <div class="quiz-cover-body">
+          <div id="quiz-cover-frame" class="question-image-frame" title="クリックで拡大">
+            <img id="quiz-cover-img" src="" alt="表紙・注意事項">
+          </div>
+        </div>
+      </details>
+
+      <section id="quiz-stage" class="quiz-stage" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div id="summary-modal" class="summary-modal-backdrop" role="dialog" aria-modal="true" aria-label="結果サマリー">
+    <div id="summary-modal-dialog" class="summary-modal-dialog"></div>
+  </div>
+
+  <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="問題画像の拡大表示">
+    <img id="lightbox-img" src="" alt="拡大画像">
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-label">note ：</span>
+        <a href="https://note.com/yamata0921" target="_blank" rel="noopener noreferrer">https://note.com/yamata0921</a>
+      </div>
+      <div class="footer-row">
+        <span class="footer-label">X　　：</span>
+        <a href="https://x.com/Yamata0921" target="_blank" rel="noopener noreferrer">x.com/Yamata0921</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="floating-summary-btn" class="btn btn-summary-rich floating-summary-btn" aria-label="結果サマリーを見る">
+    <span>★ 結果サマリーを見る</span>
+  </button>
+
+  <nav id="quiz-fixed-footer" class="quiz-fixed-footer" style="display: none;" aria-label="問題移動フッター">
+    <div class="quiz-fixed-footer-inner">
+      <div class="quiz-footer-left">
+        <button type="button" id="footer-prev-btn" class="btn btn-outline btn-inline">← 前の問へ</button>
+      </div>
+      <div class="quiz-footer-center">
+        <span id="footer-progress" class="quiz-footer-progress"></span>
+        <button type="button" id="footer-top-btn" class="btn btn-footer-top" aria-label="コンテンツ最上部へ戻る">↑ 上部へ</button>
+      </div>
+      <div class="quiz-footer-right">
+        <button type="button" id="footer-next-btn" class="btn btn-solid btn-inline">次の問へ →</button>
+      </div>
+    </div>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="data/nijisanji-2026.js"></script>
+  <script src="data/nijisanji-2025.js"></script>
+  <script src="data/nijisanji-2024.js"></script>
+  <script src="data/nijisanji-2023.js"></script>
+  <script src="data/nijisanji-2022.js"></script>
+  <script src="data/nijisanji-2021.js"></script>
+  <script src="data/nijisanji-2020.js"></script>
+  <script src="data/nijisanji-moshi.js"></script>
+  <script src="data/hololive-2026.js"></script>
+  <script src="data/hololive-2025.js"></script>
+  <script src="data/hololive-2024.js"></script>
+  <script src="data/hololive-2023.js"></script>
+  <script>
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatExplanationHtml(str) {
+      return escapeHtml(str).replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a class="meta-link" style="margin-left: 0;" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+    }
+
+    function parsePoints(ptStr) {
+      const m = String(ptStr || "").match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
+    function formatExamTitleWithYear(exam) {
+      if (!exam) return "";
+      const ym = String(exam.date || "").match(/(\d{4})年/);
+      return ym ? `${exam.title}（${ym[1]}）` : exam.title;
+    }
+
+    function renderChoiceChart(choices, selectedChoice, options) {
+      if (!choices || choices.length === 0) return "";
+      return `
+        <div class="explain-block-title">回答分布</div>
+        <div class="choice-chart">
+          ${choices
+            .map((c, idx) => {
+              const widthPct = Math.max(0, Math.min(100, Number(c.percent) || 0));
+              const matchesSelected =
+                Boolean(selectedChoice) &&
+                (String(c.label || "").trim().startsWith(selectedChoice) ||
+                  (Array.isArray(options) && options[idx] === selectedChoice));
+              const isWrongSelected = !c.correct && matchesSelected;
+              const rowCls = ["choice-row"];
+              if (c.correct) rowCls.push("is-correct");
+              if (isWrongSelected) rowCls.push("is-wrong-selected");
+              return `
+                <div class="${rowCls.join(" ")}">
+                  <div class="choice-label">
+                    ${c.correct ? '<span class="choice-correct-tag">正解</span>' : ""}
+                    <span>${escapeHtml(c.label)}</span>
+                  </div>
+                  <div class="choice-bar-track" aria-hidden="true">
+                    <div class="choice-bar-fill" style="width: ${widthPct}%;"></div>
+                  </div>
+                  <div class="choice-pct">${widthPct.toFixed(1)}%</div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const topView = document.getElementById("quiz-top-view");
+      const playView = document.getElementById("quiz-play-view");
+      const topNijiEl = document.getElementById("quiz-top-niji");
+      const topHoloEl = document.getElementById("quiz-top-holo");
+      const fixedFooter = document.getElementById("quiz-fixed-footer");
+
+      const select = document.getElementById("exam-select");
+      const backToTopViewBtn = document.getElementById("back-to-top-view-btn");
+      const coverSection = document.getElementById("quiz-cover-section");
+      const coverTitle = document.getElementById("quiz-cover-title");
+      const coverHint = document.getElementById("quiz-cover-hint");
+      const coverFrame = document.getElementById("quiz-cover-frame");
+      const coverImg = document.getElementById("quiz-cover-img");
+
+      const statusPillsEl = document.getElementById("quiz-status-pills");
+      const summaryModal = document.getElementById("summary-modal");
+      const summaryDialog = document.getElementById("summary-modal-dialog");
+      const navGrid = document.getElementById("quiz-nav-grid");
+      const stageEl = document.getElementById("quiz-stage");
+      const floatingSummaryBtn = document.getElementById("floating-summary-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const toExplainLink = document.getElementById("to-explain-link");
+      const footerPrevBtn = document.getElementById("footer-prev-btn");
+      const footerNextBtn = document.getElementById("footer-next-btn");
+      const footerTopBtn = document.getElementById("footer-top-btn");
+      const footerProgress = document.getElementById("footer-progress");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+
+      function updateCoverHint() {
+        coverHint.textContent = coverSection.open ? "クリックで非表示 ▲" : "クリックで表示 ▼";
+      }
+      coverSection.addEventListener("toggle", updateCoverHint);
+      coverFrame.addEventListener("click", () => {
+        if (!coverImg.src) return;
+        lightboxImg.src = coverImg.src;
+        lightbox.classList.add("open");
+      });
+
+      summaryModal.addEventListener("click", (e) => {
+        if (e.target === summaryModal) renderSummary(false);
+      });
+      lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          lightbox.classList.remove("open");
+          renderSummary(false);
+        }
+      });
+
+      const availableExams = EXAMS.filter((e) => window.EXAM_DETAILS && window.EXAM_DETAILS[e.id]);
+      const nijiGroup = document.createElement("optgroup");
+      nijiGroup.label = "にじさんじ共通テスト";
+      const holoGroup = document.createElement("optgroup");
+      holoGroup.label = "ホロライブ共通テスト";
+
+      availableExams.forEach((exam) => {
+        const opt = document.createElement("option");
+        opt.value = exam.id;
+        const ym = String(exam.date || "").match(/(\d{4})年/);
+        opt.textContent = ym ? `${exam.title}（${ym[1]}）` : exam.title;
+        if (exam.series === "nijisanji") nijiGroup.appendChild(opt);
+        else holoGroup.appendChild(opt);
+      });
+      select.appendChild(nijiGroup);
+      select.appendChild(holoGroup);
+
+      const initialExamParam = new URLSearchParams(window.location.search).get("exam");
+      let currentExamId = availableExams.some((e) => e.id === initialExamParam) ? initialExamParam : null;
+      if (currentExamId) select.value = currentExamId;
+
+      let questions = [];
+      let groups = [];
+      let qNumToGroupIdx = {};
+      let examStats = null;
+      const PREMISE_DEFAULT_OPEN = false;
+      let currentGroupIdx = 0;
+      let premiseOpen = PREMISE_DEFAULT_OPEN;
+      // pendingChoices[qNum] = "②"
+      let pendingChoices = {};
+      // answersState[qNum] = { choice: "②", correct: true }
+      let answersState = {};
+
+      function getStorageKey(examId) {
+        return "kyote_quiz_progress_" + examId;
+      }
+
+      function getCompletedDateKey(examId) {
+        return "kyote_quiz_completed_date_" + examId;
+      }
+
+      function formatDateJa(date = new Date()) {
+        return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+      }
+
+      function getOrSetCompletedDate(examId) {
+        try {
+          const key = getCompletedDateKey(examId);
+          let val = localStorage.getItem(key);
+          if (!val) {
+            val = formatDateJa(new Date());
+            localStorage.setItem(key, val);
+          }
+          return val;
+        } catch {
+          return formatDateJa(new Date());
+        }
+      }
+
+      function loadProgress(examId) {
+        try {
+          return JSON.parse(localStorage.getItem(getStorageKey(examId)) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(getStorageKey(currentExamId), JSON.stringify(answersState));
+        } catch {}
+      }
+
+      function computeTotals() {
+        let earned = 0;
+        let maxPts = 0;
+        let answered = 0;
+        let correctCount = 0;
+        questions.forEach((q) => {
+          const pts = parsePoints(q.points);
+          maxPts += pts;
+          const st = answersState[q.qNum];
+          if (st) {
+            answered++;
+            if (st.correct) {
+              correctCount++;
+              earned += pts;
+            }
+          }
+        });
+        return { earned, maxPts, answered, correctCount, total: questions.length };
+      }
+
+      function findScoreRow(score) {
+        if (!examStats || !examStats.distribution || examStats.distribution.length === 0) return null;
+        let best = examStats.distribution[0];
+        let minDiff = Infinity;
+        for (const d of examStats.distribution) {
+          const diff = Math.abs(d.score - score);
+          if (diff < minDiff) {
+            minDiff = diff;
+            best = d;
+          }
+        }
+        return best;
+      }
+
+      function renderStatusBar() {
+        const t = computeTotals();
+        const allDone = Boolean(currentExamId) && t.total > 0 && t.answered === t.total;
+        floatingSummaryBtn.classList.toggle("visible", allDone);
+        statusPillsEl.innerHTML = `
+          <span class="quiz-pill">得点：<strong>${t.earned}</strong> / ${t.maxPts}点</span>
+          <span class="quiz-pill">回答済み：<strong>${t.answered}</strong> / ${t.total}問</span>
+          <span class="quiz-pill">正解：<strong>${t.correctCount}</strong>問</span>
+        `;
+      }
+
+      function calcGrade(earned, maxPts) {
+        const pct = maxPts > 0 ? (earned / maxPts) * 100 : 0;
+        if (pct >= 90) return { grade: "S", label: "最優秀" };
+        if (pct >= 80) return { grade: "A", label: "優秀" };
+        if (pct >= 65) return { grade: "B", label: "合格圏" };
+        return { grade: "C", label: "健闘" };
+      }
+
+      function generateSummaryCanvas(exam, t, row, examDateStr) {
+        const W = 1200;
+        const H = 675;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        const g = calcGrade(t.earned, t.maxPts);
+
+        // Rich dark gradient background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#23262f");
+        bg.addColorStop(0.55, "#1a1c22");
+        bg.addColorStop(1, "#24211d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle corner glows
+        const glow1 = ctx.createRadialGradient(W - 140, 80, 10, W - 140, 80, 380);
+        glow1.addColorStop(0, "rgba(212, 163, 115, 0.2)");
+        glow1.addColorStop(1, "rgba(212, 163, 115, 0)");
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer gold border frame
+        ctx.strokeStyle = "rgba(255, 213, 126, 0.45)";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+
+        // Header eyebrow & title (left)
+        ctx.fillStyle = "#ffd57e";
+        ctx.font = '700 17px "Noto Sans JP", sans-serif';
+        ctx.fillText("SCORE REPORT ／ 個人成績表", 56, 70);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '700 33px "Noto Serif JP", serif';
+        ctx.fillText(formatExamTitleWithYear(exam), 56, 118);
+
+        // Header date & grade pill (right)
+        ctx.save();
+        ctx.textAlign = "right";
+        if (examDateStr) {
+          ctx.fillStyle = "#b8b8b8";
+          ctx.font = '500 17px "Noto Sans JP", sans-serif';
+          ctx.fillText(`受験日：${examDateStr}`, W - 56, 70);
+        }
+        const gradeText = `判定：${g.grade}（${g.label}）`;
+        ctx.font = '700 18px "Noto Sans JP", sans-serif';
+        const gw = ctx.measureText(gradeText).width + 32;
+        ctx.fillStyle = "rgba(255, 213, 126, 0.14)";
+        ctx.fillRect(W - 56 - gw, 86, gw, 34);
+        ctx.strokeStyle = "rgba(255, 213, 126, 0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(W - 56 - gw, 86, gw, 34);
+        ctx.fillStyle = "#ffe39e";
+        ctx.fillText(gradeText, W - 56 - 16, 109);
+        ctx.restore();
+
+        // Header divider
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(56, 138);
+        ctx.lineTo(W - 56, 138);
+        ctx.stroke();
+
+        // Ruled 4-column (or 2-column) exam score table
+        const tx = 56;
+        const ty = 156;
+        const tw = W - 112;
+        const thHead = 42;
+        const thBody = 96;
+        const cols = row
+          ? [
+              { label: "総合得点", w: 0.28 },
+              { label: "正答数", w: 0.22 },
+              { label: "参考順位", w: 0.22 },
+              { label: "偏差値（上位%）", w: 0.28 }
+            ]
+          : [
+              { label: "総合得点", w: 0.5 },
+              { label: "正答数", w: 0.5 }
+            ];
+
+        // Table backgrounds
+        ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.fillRect(tx, ty, tw, thHead);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
+        ctx.fillRect(tx, ty + thHead, tw, thBody);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(tx, ty, tw, thHead + thBody);
+
+        // Horizontal header separator
+        ctx.beginPath();
+        ctx.moveTo(tx, ty + thHead);
+        ctx.lineTo(tx + tw, ty + thHead);
+        ctx.stroke();
+
+        // Draw columns
+        let cxCur = tx;
+        cols.forEach((col, i) => {
+          const cwCol = tw * col.w;
+          const center = cxCur + cwCol / 2;
+          if (i > 0) {
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+            ctx.beginPath();
+            ctx.moveTo(cxCur, ty);
+            ctx.lineTo(cxCur, ty + thHead + thBody);
+            ctx.stroke();
+          }
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#cfcfcf";
+          ctx.font = '700 17px "Noto Sans JP", sans-serif';
+          ctx.fillText(col.label, center, ty + 27);
+
+          if (i === 0) {
+            const scoreGrad = ctx.createLinearGradient(0, ty + 52, 0, ty + 126);
+            scoreGrad.addColorStop(0, "#fff4cc");
+            scoreGrad.addColorStop(1, "#f2bf52");
+            ctx.font = '700 56px "Noto Serif JP", serif';
+            const sStr = String(t.earned);
+            const sW = ctx.measureText(sStr).width;
+            ctx.font = '500 20px "Noto Sans JP", sans-serif';
+            const dStr = ` / ${t.maxPts}`;
+            const dW = ctx.measureText(dStr).width;
+            const startX = center - (sW + dW) / 2;
+            ctx.textAlign = "left";
+            ctx.fillStyle = scoreGrad;
+            ctx.font = '700 56px "Noto Serif JP", serif';
+            ctx.fillText(sStr, startX, ty + thHead + 66);
+            ctx.fillStyle = "#a6a6a6";
+            ctx.font = '500 20px "Noto Sans JP", sans-serif';
+            ctx.fillText(dStr, startX + sW, ty + thHead + 64);
+          } else if (i === 1) {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = '700 28px "Noto Sans JP", sans-serif';
+            ctx.fillText(`${t.correctCount} / ${t.total}問`, center, ty + thHead + 58);
+          } else if (i === 2 && row) {
+            ctx.fillStyle = "#ffd57e";
+            ctx.font = '700 28px "Noto Sans JP", sans-serif';
+            ctx.fillText(`${row.rank.toLocaleString()}位`, center, ty + thHead + 58);
+          } else if (i === 3 && row) {
+            ctx.fillStyle = "#ffd57e";
+            ctx.font = '700 28px "Noto Sans JP", sans-serif';
+            ctx.fillText(`${row.deviation.toFixed(1)}`, center, ty + thHead + 46);
+            ctx.fillStyle = "#cfcfcf";
+            ctx.font = '500 17px "Noto Sans JP", sans-serif';
+            ctx.fillText(`上位 ${row.topPercent.toFixed(1)}%`, center, ty + thHead + 76);
+          }
+          ctx.restore();
+          cxCur += cwCol;
+        });
+
+        // Histogram box (if stats exist)
+        if (examStats && examStats.distribution && examStats.distribution.length > 0) {
+          const bx = 56;
+          const by = 320;
+          const bw = W - 112;
+          const bh = 270;
+          ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+          ctx.strokeRect(bx, by, bw, bh);
+
+          ctx.fillStyle = "#cfcfcf";
+          ctx.font = '700 18px "Noto Sans JP", sans-serif';
+          ctx.fillText(`全体得点分布（回答者数：${examStats.respondents.toLocaleString()}件 ／ 平均点：${examStats.average.toFixed(1)}点）`, bx + 20, by + 32);
+
+          const byScore = new Map();
+          examStats.distribution.forEach((d) => byScore.set(d.score, d));
+          const maxCount = Math.max(...examStats.distribution.map((d) => d.count), 1);
+
+          const cx = bx + 26;
+          const cy = by + 92;
+          const cw = bw - 52;
+          const ch = bh - 128;
+          const barW = cw / 101;
+
+          // Grid lines
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+          ctx.lineWidth = 1;
+          for (let g = 0; g <= 4; g++) {
+            const gy = cy + (ch * g) / 4;
+            ctx.beginPath();
+            ctx.moveTo(cx, gy);
+            ctx.lineTo(cx + cw, gy);
+            ctx.stroke();
+          }
+
+          // Bars 0..100
+          for (let s = 0; s <= 100; s++) {
+            const d = byScore.get(s);
+            const cnt = d ? d.count : 0;
+            const h = cnt > 0 ? Math.max(3, (cnt / maxCount) * ch) : 0;
+            const isYou = s === t.earned;
+            ctx.fillStyle = isYou ? "#ffd57e" : "rgba(122, 166, 238, 0.78)";
+            ctx.fillRect(cx + s * barW, cy + ch - h, Math.max(2, barW - 1.5), h);
+          }
+
+          // Average line
+          const avgX = cx + (examStats.average / 100) * cw;
+          ctx.save();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = "#ff8a80";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(avgX, cy - 10);
+          ctx.lineTo(avgX, cy + ch);
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = "#ff8a80";
+          ctx.font = '700 15px "Noto Sans JP", sans-serif';
+          ctx.fillText(`平均 ${examStats.average.toFixed(1)}点`, Math.min(cx + cw - 90, avgX - 36), cy - 14);
+
+          // User marker line
+          const youX = cx + (Math.min(100, Math.max(0, t.earned)) / 100) * cw + barW / 2;
+          ctx.strokeStyle = "#ffd57e";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(youX, cy - 32);
+          ctx.lineTo(youX, cy + ch);
+          ctx.stroke();
+          ctx.fillStyle = "#ffd57e";
+          ctx.font = '700 16px "Noto Sans JP", sans-serif';
+          ctx.fillText(`あなた ${t.earned}点`, Math.max(cx, Math.min(cx + cw - 110, youX - 42)), cy - 36);
+
+          // X axis labels
+          ctx.fillStyle = "#a6a6a6";
+          ctx.font = '500 15px "Noto Sans JP", sans-serif';
+          [0, 20, 40, 60, 80, 100].forEach((v) => {
+            const lx = cx + (v / 100) * cw;
+            ctx.fillText(`${v}点`, v === 100 ? lx - 34 : lx - 8, cy + ch + 24);
+          });
+        } else {
+          ctx.fillStyle = "#a6a6a6";
+          ctx.font = '500 22px "Noto Sans JP", sans-serif';
+          ctx.fillText("※この試験は全体得点分布データがありません", 56, 380);
+        }
+
+        // Footer watermark
+        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.font = '500 16px "Noto Sans JP", sans-serif';
+        ctx.fillText("https://www.kyote-quiz.com/", 56, H - 40);
+        const tag = exam && exam.series === "hololive" ? "#ホロライブ共通テスト" : "#にじさんじ共通テスト";
+        ctx.fillText(tag, W - 260, H - 40);
+
+        return canvas;
+      }
+
+      function renderSummary(show) {
+        if (!show) {
+          summaryModal.classList.remove("open");
+          return;
+        }
+        const exam = EXAMS.find((e) => e.id === currentExamId);
+        const examTitleWithYear = formatExamTitleWithYear(exam);
+        const t = computeTotals();
+        if (t.total === 0 || t.answered < t.total) {
+          summaryModal.classList.remove("open");
+          return;
+        }
+        const row = findScoreRow(t.earned);
+        const examDateStr = getOrSetCompletedDate(currentExamId);
+
+        let distHtml = "";
+        if (examStats && examStats.distribution && examStats.distribution.length > 0) {
+          const byScore = new Map();
+          examStats.distribution.forEach((d) => byScore.set(d.score, d));
+          const maxCount = Math.max(...examStats.distribution.map((d) => d.count), 1);
+          const bars = [];
+          for (let s = 0; s <= 100; s++) {
+            const d = byScore.get(s);
+            const cnt = d ? d.count : 0;
+            const pctH = cnt > 0 ? Math.max(2, (cnt / maxCount) * 100) : 0;
+            const isYou = s === t.earned;
+            bars.push(`
+              <div class="summary-hist-slot ${isYou ? "is-you" : ""}" title="${s}点：${cnt.toLocaleString()}人">
+                <div class="summary-hist-bar" style="height: ${pctH.toFixed(1)}%;"></div>
+              </div>
+            `);
+          }
+          const avgLeft = Math.min(100, Math.max(0, examStats.average));
+          const youLeft = Math.min(100, Math.max(0, t.earned));
+          distHtml = `
+            <div class="summary-dist-box">
+              <div class="summary-dist-header">
+                <span class="summary-dist-title">全体得点分布</span>
+                <span class="summary-dist-meta">回答者数：${examStats.respondents.toLocaleString()}件 ／ 平均：${examStats.average.toFixed(1)}点</span>
+              </div>
+              <div class="summary-hist-chart">
+                ${bars.join("")}
+                <div class="hist-avg-line" style="left: ${avgLeft}%; top: 26px;">
+                  <span class="hist-avg-label" style="top: 0;">平均 ${examStats.average.toFixed(1)}</span>
+                </div>
+                <div class="summary-you-marker" style="left: ${youLeft}%; top: 2px;">
+                  <span class="summary-you-label">あなた ${t.earned}点</span>
+                </div>
+              </div>
+              <div class="histogram-axis">
+                <span>0点</span><span>20点</span><span>40点</span><span>60点</span><span>80点</span><span>100点</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const hashtag = exam && exam.series === "hololive" ? "ホロライブ共通テスト" : "にじさんじ共通テスト";
+        const rankLine = row
+          ? `\n参考順位：${row.rank.toLocaleString()}位（偏差値 ${row.deviation.toFixed(1)} / 上位 ${row.topPercent.toFixed(1)}%）`
+          : "";
+        const shareText = `【${examTitleWithYear || "共通テスト風クイズ"}】\n結果：${t.earned} / ${t.maxPts}点（正解 ${t.correctCount}/${t.total}問）${rankLine}\n\n#${hashtag}\nhttps://www.kyote-quiz.com/`;
+        const xIntentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+
+        const g = calcGrade(t.earned, t.maxPts);
+        summaryDialog.innerHTML = `
+          <button type="button" id="close-summary-x" class="summary-modal-close" aria-label="閉じる">×</button>
+          <div class="summary-report-header">
+            <div>
+              <span class="summary-report-eyebrow">SCORE REPORT ／ 個人成績表</span>
+              <h2 class="summary-exam-title">${escapeHtml(examTitleWithYear)}</h2>
+            </div>
+            <div class="summary-report-meta">
+              <span class="summary-exam-date">受験日：${escapeHtml(examDateStr)}</span>
+              <span class="summary-grade-pill">判定：${g.grade}（${g.label}）</span>
+            </div>
+          </div>
+
+          <div class="summary-report-table-wrap">
+            <table class="summary-report-table">
+              <thead>
+                <tr>
+                  <th>総合得点</th>
+                  <th>正答数</th>
+                  ${row ? "<th>参考順位</th><th>偏差値（上位%）</th>" : ""}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="summary-report-score-num">${t.earned}</span><span class="summary-report-score-denom">/ ${t.maxPts}</span>
+                  </td>
+                  <td>${t.correctCount} / ${t.total}問</td>
+                  ${
+                    row
+                      ? `<td class="summary-report-gold">${row.rank.toLocaleString()}位</td>
+                         <td class="summary-report-gold">${row.deviation.toFixed(1)}<span class="summary-report-sub-inline">（${row.topPercent.toFixed(1)}%）</span></td>`
+                      : ""
+                  }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${distHtml}
+
+          <div class="summary-share-section">
+            <div class="summary-share-row">
+              <div class="summary-share-actions">
+                <a href="${xIntentUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-x-share">𝕏 で結果をポスト</a>
+                <button type="button" id="copy-result-img-btn" class="btn btn-gold">結果画像をコピー</button>
+                <button type="button" id="save-result-img-btn" class="btn btn-outline btn-inline">PNG保存</button>
+              </div>
+              <a href="explanation.html?exam=${encodeURIComponent(currentExamId)}" class="summary-explain-link">解説一覧へ →</a>
+            </div>
+            <p id="share-feedback-note" class="summary-share-note">
+              ※「結果画像をコピー」または「PNG保存」した画像を、Xの投稿画面にそのまま貼り付けて共有できます。
+            </p>
+          </div>
+        `;
+
+        summaryModal.classList.add("open");
+
+        document.getElementById("close-summary-x").addEventListener("click", () => renderSummary(false));
+
+        const noteEl = document.getElementById("share-feedback-note");
+        document.getElementById("save-result-img-btn").addEventListener("click", () => {
+          const canvas = generateSummaryCanvas(exam, t, row, examDateStr);
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = `kyote-quiz-${currentExamId}-${t.earned}pt.png`;
+          a.click();
+          noteEl.textContent = "結果画像（PNG）を保存しました！Xの投稿画面から添付してください。";
+          noteEl.style.color = "#6ee7b7";
+        });
+
+        document.getElementById("copy-result-img-btn").addEventListener("click", async () => {
+          const canvas = generateSummaryCanvas(exam, t, row, examDateStr);
+          try {
+            if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+              throw new Error("clipboard_unsupported");
+            }
+            const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            noteEl.textContent = "結果画像をクリップボードにコピーしました！Xの投稿画面で Ctrl+V で貼り付けできます。";
+            noteEl.style.color = "#6ee7b7";
+          } catch {
+            // Fallback to download
+            const a = document.createElement("a");
+            a.href = canvas.toDataURL("image/png");
+            a.download = `kyote-quiz-${currentExamId}-${t.earned}pt.png`;
+            a.click();
+            noteEl.textContent = "この環境では直接コピーが制限されているため、PNG画像として保存しました。Xの投稿画面から添付してください。";
+            noteEl.style.color = "#ffd57e";
+          }
+        });
+      }
+
+      function renderNavGrid() {
+        const currentGroup = groups[currentGroupIdx];
+        const activeNums = new Set(currentGroup ? currentGroup.questions.map((q) => q.qNum) : []);
+        navGrid.innerHTML = questions
+          .map((q) => {
+            const st = answersState[q.qNum];
+            const classes = ["quiz-q-btn"];
+            if (st) classes.push(st.correct ? "is-correct" : "is-incorrect");
+            if (activeNums.has(q.qNum)) classes.push("is-current");
+            const tip = `${q.sectionTitle || ""} 解答番号 ${q.displayNum || q.qNum}`;
+            return `<button type="button" class="${classes.join(" ")}" data-qnum="${q.qNum}" title="${escapeHtml(tip.trim())}">${escapeHtml(q.displayNum || q.qNum)}</button>`;
+          })
+          .join("");
+      }
+
+      function renderStage() {
+        const group = groups[currentGroupIdx];
+        if (!group) return;
+        const gQuestions = group.questions;
+        const isMulti = gQuestions.length > 1;
+        const allAnswered = gQuestions.every((q) => Boolean(answersState[q.qNum]));
+        const unansweredInGroup = gQuestions.filter((q) => !answersState[q.qNum]);
+        const isQuestionReady = (q) => {
+          const pc = pendingChoices[q.qNum];
+          if (q.multiSelect > 1) return Array.isArray(pc) && pc.length === q.multiSelect;
+          return Boolean(pc);
+        };
+        const readyToConfirm =
+          unansweredInGroup.length > 0 && unansweredInGroup.every(isQuestionReady);
+
+        const nums = gQuestions.map((q) => q.displayNum || q.qNum);
+        const numRangeStr =
+          nums.length === 1
+            ? `解答番号 ${nums[0]}`
+            : nums.length === 2
+            ? `解答番号 ${nums[0]}・${nums[1]}`
+            : `解答番号 ${nums[0]}〜${nums[nums.length - 1]}`;
+
+        const sectionTitle = gQuestions[0].sectionTitle || "";
+        const headerTitle = sectionTitle ? `${sectionTitle}（${numRangeStr}）` : numRangeStr;
+        const totalGroupPts = gQuestions.reduce((acc, q) => acc + parsePoints(q.points), 0);
+
+        const repeatImagesHtml =
+          group.repeatImages && group.repeatImages.length > 0
+            ? `<details id="premise-details" class="premise-details" ${premiseOpen ? "open" : ""}>
+                <summary>前提部分を読む</summary>
+                <div class="premise-body">
+                  <div class="question-images" style="margin-bottom: 0;">
+                    ${group.repeatImages
+                      .map(
+                        (src) => `
+                        <div class="question-image-frame" data-zoom-src="${escapeHtml(src)}" title="クリックで拡大">
+                          <img src="${escapeHtml(src)}" alt="${escapeHtml(headerTitle)} 前提画像">
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              </details>`
+            : "";
+
+        const imagesHtml =
+          group.primaryImages && group.primaryImages.length > 0
+            ? `<div class="question-images">
+                ${group.primaryImages
+                  .map(
+                    (src) => `
+                    <div class="question-image-frame" data-zoom-src="${escapeHtml(src)}" title="クリックで拡大">
+                      <img src="${escapeHtml(src)}" alt="${escapeHtml(headerTitle)} 問題画像">
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>`
+            : "";
+
+        const answerRowsHtml = gQuestions
+          .map((q) => {
+            const st = answersState[q.qNum];
+            const isAns = Boolean(st);
+            const options = q.options && q.options.length > 0 ? q.options : ["①", "②", "③", "④"];
+            const isMultiPick = q.multiSelect > 1;
+            const correctList = isMultiPick ? (q.correctChoices || []) : [q.answer];
+            const chosenList = isAns
+              ? (Array.isArray(st.choices) ? st.choices : [st.choice])
+              : (Array.isArray(pendingChoices[q.qNum]) ? pendingChoices[q.qNum] : pendingChoices[q.qNum] ? [pendingChoices[q.qNum]] : []);
+            const optionsHtml = options
+              .map((opt) => {
+                const cls = ["quiz-option-btn"];
+                if (!isAns && chosenList.includes(opt)) cls.push("selected");
+                if (isAns) {
+                  if (correctList.includes(opt)) cls.push("reveal-correct");
+                  else if (chosenList.includes(opt)) cls.push("reveal-wrong");
+                }
+                return `<button type="button" class="${cls.join(" ")}" data-qnum="${q.qNum}" data-opt="${escapeHtml(opt)}" ${isAns ? "disabled" : ""}>${escapeHtml(opt)}</button>`;
+              })
+              .join("");
+
+            const qDisp = q.displayNum || q.qNum;
+            const statusHint = isAns
+              ? `回答済み：${escapeHtml(st.choice)}`
+              : chosenList.length > 0
+              ? `選択中：${escapeHtml(chosenList.join("・"))}${isMultiPick ? `（${chosenList.length}/${q.multiSelect}個）` : ""}`
+              : isMultiPick
+              ? `${q.multiSelect}つ選択してください`
+              : "未選択";
+
+            return `
+              <div class="${isMulti ? "sub-question-item" : ""}" style="${isMulti ? "" : "display:flex;flex-direction:column;gap:12px;"}">
+                <div class="sub-question-header">
+                  <span class="quiz-answer-prompt" style="font-weight: 700; color: #f0f0f0;">
+                    解答番号 ${escapeHtml(qDisp)}${q.points ? `（${escapeHtml(q.points)}）` : ""}
+                  </span>
+                  <span style="font-size: 12px; color: var(--text-muted);">
+                    ${statusHint}
+                  </span>
+                </div>
+                <div class="quiz-options-grid">${optionsHtml}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        let revealHtml = "";
+        if (allAnswered) {
+          revealHtml = gQuestions
+            .map((q) => {
+              const st = answersState[q.qNum];
+              const pts = parsePoints(q.points);
+              const qPrefix = isMulti ? `解答番号 ${q.qNum}：` : "";
+              const bannerHtml = st.correct
+                ? `<div class="quiz-result-banner correct">
+                    <span>${qPrefix}〇 正解！${pts ? `（+${pts}点）` : ""}</span>
+                    <span style="font-size: 13px;">あなたの回答：${escapeHtml(st.choice)}</span>
+                  </div>`
+                : `<div class="quiz-result-banner incorrect">
+                    <span>${qPrefix}✕ 不正解…</span>
+                    <span style="font-size: 13.5px;">あなたの回答：${escapeHtml(st.choice)} ／ 正解：${escapeHtml(q.answer)}</span>
+                  </div>`;
+
+              const baseBadgesHtml = [
+                q.answer ? `<span class="badge badge-answer">正解：${escapeHtml(q.answer)}</span>` : "",
+                q.points ? `<span class="badge badge-points">配点：${escapeHtml(q.points)}</span>` : "",
+                q.accuracy ? `<span class="badge badge-accuracy">正答率：${escapeHtml(q.accuracy)}</span>` : ""
+              ]
+                .filter(Boolean)
+                .join("");
+
+              const extraBadgesHtml = (q.extraMetrics || [])
+                .map((m) => `<span class="badge badge-oshi">${escapeHtml(m)}</span>`)
+                .join("");
+
+              return `
+                ${bannerHtml}
+                <div class="quiz-explain-reveal">
+                  ${q.theme ? `<div style="font-weight: 700; color: #ffffff; font-size: 14px;">${escapeHtml(q.theme)}</div>` : ""}
+                  ${baseBadgesHtml ? `<div class="question-badges">${baseBadgesHtml}</div>` : ""}
+                  ${extraBadgesHtml ? `<div class="question-badges">${extraBadgesHtml}</div>` : ""}
+                  ${renderChoiceChart(q.choices, st.choice, q.options)}
+                  <div class="explain-block-title">解説</div>
+                  <p class="explain-text">${formatExplanationHtml(q.explanation)}</p>
+                  ${
+                    q.method
+                      ? `<div class="method-box"><strong>解法・必要な知識</strong>${escapeHtml(q.method)}</div>`
+                      : ""
+                  }
+                  ${
+                    q.note
+                      ? `<div class="creator-note"><strong>作者コメント</strong>${escapeHtml(q.note)}</div>`
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        const isFirst = currentGroupIdx === 0;
+        const isLast = currentGroupIdx === groups.length - 1;
+
+        const selectionSummaryText = unansweredInGroup
+          .map((q) => {
+            const pc = pendingChoices[q.qNum];
+            const val = Array.isArray(pc) ? (pc.length ? pc.join("・") : "未選択") : (pc || "未選択");
+            return `${q.displayNum || q.qNum}：${val}`;
+          })
+          .join(" ／ ");
+
+        stageEl.innerHTML = `
+          <div class="quiz-stage-header">
+            <h2 class="quiz-stage-title">${escapeHtml(headerTitle)}</h2>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              ${totalGroupPts ? `<span class="badge badge-points">配点：${totalGroupPts}点</span>` : ""}
+              <span class="question-tag">${currentGroupIdx + 1} / ${groups.length}</span>
+            </div>
+          </div>
+          <div class="quiz-stage-body">
+            ${repeatImagesHtml}
+            ${imagesHtml}
+            <div class="quiz-answer-panel">
+              <div class="quiz-answer-prompt">
+                ${
+                  allAnswered
+                    ? "回答済みです。下の解説を確認するか、次の問へ進んでください。"
+                    : "「回答を確定する」を押すと採点され解説が表示されます。"
+                }
+              </div>
+              <div class="${isMulti ? "sub-question-list" : ""}" style="${isMulti ? "margin-top:0;" : ""}">
+                ${answerRowsHtml}
+              </div>
+              ${
+                !allAnswered
+                  ? `<div class="quiz-confirm-row">
+                      <span style="font-size: 12px; color: var(--text-muted);">
+                        ${escapeHtml(selectionSummaryText)}
+                      </span>
+                      <button type="button" id="confirm-answer-btn" class="btn btn-confirm" ${readyToConfirm ? "" : "disabled"}>
+                        回答を確定する
+                      </button>
+                    </div>`
+                  : ""
+              }
+            </div>
+            ${revealHtml}
+          </div>
+          <div class="quiz-pager">
+            <button type="button" id="prev-q-btn" class="btn btn-outline btn-inline" ${isFirst ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ""}>
+              ← 前の問へ
+            </button>
+            <button type="button" id="next-q-btn" class="btn btn-solid btn-inline" ${isLast ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ""}>
+              次の問へ →
+            </button>
+          </div>
+        `;
+
+        // Update fixed bottom footer controls
+        footerPrevBtn.disabled = isFirst;
+        footerPrevBtn.style.opacity = isFirst ? "0.4" : "";
+        footerPrevBtn.style.cursor = isFirst ? "not-allowed" : "";
+        footerProgress.textContent = `${currentGroupIdx + 1} / ${groups.length}`;
+        footerNextBtn.textContent = "次の問へ →";
+        footerNextBtn.className = "btn btn-solid btn-inline";
+        footerNextBtn.disabled = isLast;
+        footerNextBtn.style.opacity = isLast ? "0.4" : "";
+        footerNextBtn.style.cursor = isLast ? "not-allowed" : "";
+
+        // Bind card pager
+        const prevBtn = document.getElementById("prev-q-btn");
+        if (prevBtn && !isFirst) {
+          prevBtn.addEventListener("click", () => goToGroup(currentGroupIdx - 1));
+        }
+        const nextBtn = document.getElementById("next-q-btn");
+        if (nextBtn && !isLast) {
+          nextBtn.addEventListener("click", () => goToGroup(currentGroupIdx + 1));
+        }
+
+        // Bind premise details open state
+        const premiseEl = document.getElementById("premise-details");
+        if (premiseEl) {
+          premiseEl.addEventListener("toggle", () => {
+            premiseOpen = premiseEl.open;
+          });
+        }
+
+        // Bind lightbox
+        stageEl.querySelectorAll(".question-image-frame").forEach((frame) => {
+          frame.addEventListener("click", () => {
+            lightboxImg.src = frame.dataset.zoomSrc;
+            lightbox.classList.add("open");
+          });
+        });
+
+        // Bind choice buttons
+        stageEl.querySelectorAll(".quiz-option-btn:not(:disabled)").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qNum = Number(btn.dataset.qnum);
+            const opt = btn.dataset.opt;
+            const qObj = gQuestions.find((x) => x.qNum === qNum);
+            if (qObj && qObj.multiSelect > 1) {
+              const cur = Array.isArray(pendingChoices[qNum]) ? [...pendingChoices[qNum]] : [];
+              const idx = cur.indexOf(opt);
+              if (idx >= 0) cur.splice(idx, 1);
+              else if (cur.length < qObj.multiSelect) cur.push(opt);
+              else {
+                cur.shift();
+                cur.push(opt);
+              }
+              pendingChoices[qNum] = cur;
+            } else {
+              pendingChoices[qNum] = opt;
+            }
+            renderStage();
+          });
+        });
+
+        // Bind confirm button (grades all unanswered questions in the group at once)
+        const confirmBtn = document.getElementById("confirm-answer-btn");
+        if (confirmBtn) {
+          confirmBtn.addEventListener("click", () => {
+            if (!readyToConfirm) return;
+            unansweredInGroup.forEach((q) => {
+              if (q.multiSelect > 1) {
+                const chosen = Array.isArray(pendingChoices[q.qNum]) ? [...pendingChoices[q.qNum]] : [];
+                const sortedChosen = [...chosen].sort();
+                const sortedCorrect = [...(q.correctChoices || [])].sort();
+                const ok =
+                  sortedChosen.length === sortedCorrect.length &&
+                  sortedChosen.every((v, i) => v === sortedCorrect[i]);
+                answersState[q.qNum] = {
+                  choice: chosen.join("・"),
+                  choices: chosen,
+                  correct: ok
+                };
+              } else {
+                const choice = pendingChoices[q.qNum];
+                answersState[q.qNum] = { choice, correct: choice === q.answer };
+              }
+              delete pendingChoices[q.qNum];
+            });
+            saveProgress();
+            renderStatusBar();
+            renderNavGrid();
+            renderStage();
+            const t = computeTotals();
+            if (t.answered === t.total) {
+              getOrSetCompletedDate(currentExamId);
+            }
+          });
+        }
+      }
+
+      function scrollToStageTop() {
+        const doScroll = () => {
+          const header = document.querySelector(".site-header");
+          const headerH = header ? header.offsetHeight : 58;
+          const top = Math.max(0, stageEl.getBoundingClientRect().top + window.scrollY - headerH - 16);
+          window.scrollTo({ top, behavior: "smooth" });
+        };
+        requestAnimationFrame(() => {
+          doScroll();
+          const imgs = Array.from(stageEl.querySelectorAll("img"));
+          const pending = imgs.filter((im) => !im.complete);
+          if (pending.length > 0) {
+            let loaded = 0;
+            pending.forEach((im) => {
+              im.addEventListener(
+                "load",
+                () => {
+                  loaded++;
+                  if (loaded === pending.length) doScroll();
+                },
+                { once: true }
+              );
+            });
+          }
+        });
+      }
+
+      function goToGroup(gIdx) {
+        if (gIdx < 0 || gIdx >= groups.length) return;
+        currentGroupIdx = gIdx;
+        premiseOpen = PREMISE_DEFAULT_OPEN;
+        pendingChoices = {};
+        // 問を切り替える際は表紙をデフォルト非表示にする
+        coverSection.open = false;
+        updateCoverHint();
+        renderNavGrid();
+        renderStage();
+        scrollToStageTop();
+      }
+
+      function renderTopPage() {
+        document.title = "1問1答トップ | ヤマたの共通テスト風クイズ";
+        topView.style.display = "block";
+        playView.style.display = "none";
+        fixedFooter.style.display = "none";
+        floatingSummaryBtn.classList.remove("visible");
+        document.body.classList.remove("has-quiz-footer");
+
+        function buildCard(exam) {
+          const detail = window.EXAM_DETAILS[exam.id];
+          const qs = (detail && detail.questions) || [];
+          const prog = loadProgress(exam.id);
+          let answered = 0;
+          let earned = 0;
+          let maxPts = 0;
+          qs.forEach((q) => {
+            const pts = parsePoints(q.points);
+            maxPts += pts;
+            if (prog[q.qNum]) {
+              answered++;
+              if (prog[q.qNum].correct) earned += pts;
+            }
+          });
+
+          let badgeCls = "none";
+          let badgeText = "未挑戦";
+          let btnText = "この試験に挑戦する";
+          if (answered > 0 && answered < qs.length) {
+            badgeCls = "in-progress";
+            badgeText = `進行中：${answered} / ${qs.length}問（${earned}点）`;
+            btnText = "続きから解く";
+          } else if (qs.length > 0 && answered === qs.length) {
+            badgeCls = "done";
+            badgeText = `完答：${earned} / ${maxPts}点`;
+            btnText = "結果を確認・解き直す";
+          }
+
+          return `
+            <article class="quiz-top-card">
+              <div class="quiz-top-card-thumb">
+                <img src="${exam.image}" alt="${escapeHtml(exam.title)}" loading="lazy">
+                ${exam.badge ? `<span class="exam-badge">${escapeHtml(exam.badge)}</span>` : ""}
+              </div>
+              <div class="quiz-top-card-body">
+                <h3 class="quiz-top-card-title">${escapeHtml(exam.title)}</h3>
+                <p class="quiz-top-card-meta">全${qs.length}問 ／ 想定${escapeHtml(exam.duration)} ／ 平均 ${escapeHtml(exam.average)}</p>
+                <span class="quiz-progress-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
+                <div class="quiz-top-card-actions">
+                  <button type="button" class="btn btn-accent quiz-start-btn" data-exam-id="${escapeHtml(exam.id)}">${escapeHtml(btnText)}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        topNijiEl.innerHTML = availableExams.filter((e) => e.series === "nijisanji").map(buildCard).join("");
+        topHoloEl.innerHTML = availableExams.filter((e) => e.series === "hololive").map(buildCard).join("");
+
+        topView.querySelectorAll(".quiz-start-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const eid = btn.dataset.examId;
+            select.value = eid;
+            const url = new URL(window.location.href);
+            url.searchParams.set("exam", eid);
+            history.pushState(null, "", url.toString());
+            loadExam(eid);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      }
+
+      function loadExam(examId) {
+        currentExamId = examId;
+        const exam = EXAMS.find((e) => e.id === examId) || availableExams[0];
+        const detail = window.EXAM_DETAILS[exam.id];
+        select.value = exam.id;
+        topView.style.display = "none";
+        playView.style.display = "block";
+        fixedFooter.style.display = "block";
+        document.body.classList.add("has-quiz-footer");
+        document.title = `${exam.title} 1問1答 | ヤマたの共通テスト風クイズ`;
+        toExplainLink.href = `explanation.html?exam=${encodeURIComponent(exam.id)}`;
+
+        // 試験表紙：試験切替時の初回表示だけデフォルト表示
+        if (detail.coverImage) {
+          coverSection.style.display = "block";
+          coverTitle.textContent = `${formatExamTitleWithYear(exam)}　表紙・注意事項`;
+          coverImg.src = detail.coverImage;
+          coverSection.open = true;
+          updateCoverHint();
+        } else {
+          coverSection.style.display = "none";
+        }
+
+        examStats = detail.stats || null;
+        questions = detail.questions || [];
+
+        // Group consecutive questions sharing the same problem image block
+        groups = [];
+        qNumToGroupIdx = {};
+        questions.forEach((q) => {
+          if ((q.images && q.images.length > 0) || groups.length === 0) {
+            const combined = [];
+            (q.sharedImages || []).forEach((src) => {
+              if (!combined.includes(src)) combined.push(src);
+            });
+            (q.images || []).forEach((src) => {
+              if (!combined.includes(src)) combined.push(src);
+            });
+            groups.push({ images: combined, questions: [q] });
+          } else {
+            const g = groups[groups.length - 1];
+            (q.sharedImages || []).forEach((src) => {
+              if (!g.images.includes(src)) g.images.unshift(src);
+            });
+            g.questions.push(q);
+          }
+          qNumToGroupIdx[q.qNum] = groups.length - 1;
+        });
+
+        // Separate 1st-appearance images from 2nd+ appearance (premise) images
+        const seenImages = new Set();
+        groups.forEach((g) => {
+          g.repeatImages = [];
+          g.primaryImages = [];
+          g.images.forEach((src) => {
+            if (seenImages.has(src)) {
+              g.repeatImages.push(src);
+            } else {
+              g.primaryImages.push(src);
+              seenImages.add(src);
+            }
+          });
+        });
+
+        answersState = loadProgress(exam.id);
+        currentGroupIdx = 0;
+        premiseOpen = PREMISE_DEFAULT_OPEN;
+        pendingChoices = {};
+        renderSummary(false);
+        renderStatusBar();
+        renderNavGrid();
+        renderStage();
+      }
+
+      backToTopViewBtn.addEventListener("click", () => {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("exam");
+        history.pushState(null, "", url.toString());
+        currentExamId = null;
+        renderTopPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      window.addEventListener("popstate", () => {
+        const param = new URLSearchParams(window.location.search).get("exam");
+        if (param && availableExams.some((e) => e.id === param)) {
+          loadExam(param);
+        } else {
+          currentExamId = null;
+          renderTopPage();
+        }
+      });
+
+      footerPrevBtn.addEventListener("click", () => {
+        if (currentGroupIdx > 0) goToGroup(currentGroupIdx - 1);
+      });
+
+      footerNextBtn.addEventListener("click", () => {
+        if (currentGroupIdx < groups.length - 1) {
+          goToGroup(currentGroupIdx + 1);
+        }
+      });
+
+      footerTopBtn.addEventListener("click", () => {
+        const target = document.querySelector(".explain-controls") || document.querySelector("main");
+        const header = document.querySelector(".site-header");
+        const headerH = header ? header.offsetHeight : 58;
+        const top = target
+          ? Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH - 20)
+          : 0;
+        window.scrollTo({ top, behavior: "smooth" });
+      });
+
+      navGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".quiz-q-btn");
+        if (!btn) return;
+        const qNum = Number(btn.dataset.qnum);
+        const gIdx = qNumToGroupIdx[qNum];
+        if (gIdx != null) goToGroup(gIdx);
+      });
+
+      select.addEventListener("change", () => {
+        const nextId = select.value;
+        const url = new URL(window.location.href);
+        url.searchParams.set("exam", nextId);
+        history.replaceState(null, "", url.toString());
+        loadExam(nextId);
+      });
+
+      floatingSummaryBtn.addEventListener("click", () => {
+        renderSummary(true);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        if (!confirm("この試験の回答履歴をリセットして最初からやり直しますか？")) return;
+        answersState = {};
+        saveProgress();
+        try {
+          localStorage.removeItem(getCompletedDateKey(currentExamId));
+        } catch {}
+        currentGroupIdx = 0;
+        pendingChoices = {};
+        renderSummary(false);
+        renderStatusBar();
+        renderNavGrid();
+        renderStage();
+      });
+
+      // Keyboard shortcuts (1-9 for single-question pages, Enter to confirm, Left/Right to navigate)
+      document.addEventListener("keydown", (e) => {
+        if (!currentExamId || lightbox.classList.contains("open")) return;
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+        const group = groups[currentGroupIdx];
+        if (!group) return;
+        const unanswered = group.questions.filter((q) => !answersState[q.qNum]);
+
+        if (unanswered.length === 1 && e.key >= "1" && e.key <= "9") {
+          const q = unanswered[0];
+          const options = q.options && q.options.length > 0 ? q.options : ["①", "②", "③", "④"];
+          const i = parseInt(e.key, 10) - 1;
+          if (i < options.length) {
+            pendingChoices[q.qNum] = options[i];
+            renderStage();
+          }
+        } else if (e.key === "Enter" && unanswered.length > 0) {
+          const btn = document.getElementById("confirm-answer-btn");
+          if (btn && !btn.disabled) btn.click();
+        } else if (e.key === "ArrowLeft" && currentGroupIdx > 0) {
+          goToGroup(currentGroupIdx - 1);
+        } else if (e.key === "ArrowRight" && currentGroupIdx < groups.length - 1) {
+          goToGroup(currentGroupIdx + 1);
+        }
+      });
+
+      if (currentExamId) {
+        loadExam(currentExamId);
+      } else {
+        renderTopPage();
+      }
+    });
+  </script>
+</body>
+</html>

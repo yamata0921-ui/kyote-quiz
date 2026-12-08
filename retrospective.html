@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作者総振り返り | ヤマたの共通テスト風クイズ</title>
+  <meta name="description" content="にじさんじ共通テスト・ホロライブ共通テストの作問哲学、2024年の反省点、「配信時間散布図」「文字ランキング」の作問裏話を本人談でまとめています。">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ヤマたの共通テスト風クイズ">
+  <meta property="og:title" content="作者総振り返り | ヤマたの共通テスト風クイズ">
+  <meta property="og:description" content="共通テスト風クイズの制作哲学・反省点・「配信時間散布図」「文字ランキング」などの作問裏話を本人談でまとめています。">
+  <meta property="og:url" content="https://www.kyote-quiz.com/retrospective.html">
+  <meta property="og:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="作者総振り返り | ヤマたの共通テスト風クイズ">
+  <meta name="twitter:description" content="共通テスト風クイズの制作哲学・反省点・「配信時間散布図」「文字ランキング」などの作問裏話を本人談でまとめています。">
+  <meta name="twitter:image" content="https://www.kyote-quiz.com/images/ogp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">ヤマたの共通テスト風クイズ</a>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く">メニュー</button>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html">ホーム</a>
+        <a href="nijisanji.html">にじさんじ共通テスト</a>
+        <a href="hololive.html">ホロライブ共通テスト</a>
+        <a href="quiz.html">1問1答</a>
+        <a href="explanation.html">解答・解説</a>
+        <a href="retrospective.html" class="active">作者総振り返り</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-retrospective">
+    <div class="hero-framed-title">
+      <h1>作者総振り返り</h1>
+      <p class="hero-subtitle">共通テスト風クイズの制作哲学・反省点・代表的な問題の作問裏話</p>
+    </div>
+  </section>
+
+  <main>
+    <article class="retro-article">
+      <div class="retro-lead">
+        <p>
+          これまで制作してきた「にじさんじ共通テスト」および「ホロライブ共通テスト」について、シリーズ全体を振り返る配信でお話しした内容を、文章としてまとめました。
+        </p>
+        <p>
+          問題づくりの中で大切にしてきた難易度設計や構成の考え方、2024年の反省から学んだこと、そして特に反響の大きかった「配信時間散布図」や「文字ランキング」の裏側まで、私自身の言葉で振り返っています。
+        </p>
+      </div>
+
+      <!-- 振り返り配信アーカイブ -->
+      <section class="retro-video-card" aria-label="総振り返り配信アーカイブ">
+        <div class="retro-video-header">
+          <h2 class="retro-video-title">総振り返り配信アーカイブ（YouTube）</h2>
+          <a href="https://www.youtube.com/watch?v=sLN54LQQrAQ" class="btn btn-outline btn-inline" target="_blank" rel="noopener noreferrer">
+            YouTubeで見る
+          </a>
+        </div>
+        <div class="retro-video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/sLN54LQQrAQ"
+            title="作者総振り返り配信（YouTube）"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="retro-video-note">
+          ※ このページは上記配信でお話しした内容をもとに整理したまとめです。詳しいニュアンスや実際のやり取りはぜひ配信アーカイブもあわせてご覧ください。
+        </p>
+      </section>
+
+      <!-- 目次 -->
+      <nav class="retro-toc" aria-label="目次">
+        <div class="retro-toc-title">目次</div>
+        <div class="retro-toc-groups">
+          <div>
+            <div class="retro-toc-group-label">前編：作問で意識してきたこと</div>
+            <ol>
+              <li><a href="#sec-1">1. 難易度設計と作問哲学（「推測できる面白さ」と「納得感」）</a></li>
+              <li><a href="#sec-2">2. 全体バランスと大問ごとの役割分担</a></li>
+              <li><a href="#sec-3">3. 「共通テストらしさ」と「遊びやすさ」の妥協点</a></li>
+              <li><a href="#sec-4">4. 「にじさんじ」と「ホロライブ」の特性差への向き合い方</a></li>
+              <li><a href="#sec-5">5. 作問者としてのスタンスと運用の工夫</a></li>
+            </ol>
+          </div>
+          <div>
+            <div class="retro-toc-group-label">後編：印象深い問題の反省点・作問ロジック</div>
+            <ol>
+              <li><a href="#sec-6">6. 2024年の反省点：「ライバー反応式」と長文化の罠</a></li>
+              <li><a href="#sec-7">7. 「配信時間散布図」の作問ロジック</a></li>
+              <li><a href="#sec-8">8. 「文字ランキング」の作問ロジック</a></li>
+            </ol>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ================= 前編 ================= -->
+      <h2 class="retro-part-heading">前編：共通テスト風クイズ制作で意識してきたこと</h2>
+
+      <!-- 1 -->
+      <section id="sec-1" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 01</span>
+        <h3>難易度設計と作問哲学（「推測できる面白さ」と「納得感」）</h3>
+
+        <h4>難しく作りすぎない（「簡単め」を強く意識する）</h4>
+        <p>
+          共通テスト風クイズを作るうえで、私が最も大切にしていたのは<strong>「難しく作りすぎない」</strong>ことです。私と同じようなファンメイドのクイズの二次創作を見ても、「難しすぎる」と感じることが多くありました。私は一貫して「簡単すぎるくらいがちょうどよく、解けないより解けたほうが喜ばれる」という方針をとっていました。難しすぎるとどうしても理不尽さが増してしまい、解説を読んだときの納得感まで失われてしまうためです。
+        </p>
+
+        <h4>「知識偏重」ではなく「推測・推理」で解ける構造</h4>
+        <p>
+          このテストで一番評価していただいていた要素は、やはり「推測できること」だと感じています。配信タイトルの細かい文言や過去の具体的な配信エピソードなど、誰も正確には記憶していないようなマニアックな事実を題材にしつつも、ライバーのキャラクター性や口癖、行動の癖、前後の文脈などから<strong>「推理すれば正解に辿り着ける」</strong>ように設計していました。確信がないまま推理して当たったときは嬉しさが大きいですし、もし間違えたとしても「言われてみれば確かにそうか」と納得できるバランスを追求してきました。
+        </p>
+
+        <h4>明確な目標平均点の設定</h4>
+        <p>
+          2026年を除き、試験全体を通して、平均点が<strong>おおむね65点〜70点程度</strong>に収まるように狙いを定めて作問していました。極端に簡単な問題と、しっかり思考を促す問題、あるいは意図的な引っ掛け問題を組み合わせることで、全体の得点分布や平均点をコントロールしていました。
+        </p>
+      </section>
+
+      <!-- 2 -->
+      <section id="sec-2" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 02</span>
+        <h3>全体バランスと大問ごとの役割分担</h3>
+        <p>
+          問題を1問単体で完結させるのではなく、「テスト全体の中でその問題がどのような立ち位置・役割を持つか」を強く意識して構成していました。
+        </p>
+
+        <h4>第1問（導入・プロフィール問題）は「出番バランスの調整弁」</h4>
+        <p>
+          導入となる第1問には、敷居の低いプロフィール関連の問題（名前の誤字訂正など）を置いていました。この枠は基礎的な違和感を問う形式なので誰を起用しても成立しやすく、実は作問工程の中では<strong>「最後に作ること」</strong>が多かったです。他の大問で出題できなかったライバーをここで起用することで、特定のライバーに偏らず全体の出番バランスを整えるための調整弁として機能させていました。
+        </p>
+
+        <h4>データ問題（グラフ・散布図）の段階的な導入</h4>
+        <p>
+          配信時間や開始時刻の散布図、円グラフ、文字出現ランキングといったデータ問題は、テストの核となる人気コンテンツでした。ただ、いきなり複雑なグラフを見せると解く側が混乱してしまうため、まずは「配信枠には開始時刻と時間がある」という簡単な確認小問を挟んでイメージを持ってもらい、そのうえで本命のグラフを提示するなど、<strong>思考の流れを段階的に整える工夫</strong>を入れていました。
+        </p>
+
+        <h4>最終大問での「遊び心」と「形式の面白さ」</h4>
+        <p>
+          テストの後半や最後の大問（会話文形式など）では、純粋なクイズの解きごたえだけでなく、大会の歴史を振り返ったり、ライバー以外の要素を取り入れたりと、「問題形式そのものの面白さ」や遊び心も取り入れたりしていました。
+        </p>
+      </section>
+
+      <!-- 3 -->
+      <section id="sec-3" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 03</span>
+        <h3>「共通テストらしさ」と「遊びやすさ」の妥協点</h3>
+
+        <h4>文章量を増やしすぎない（2024年の反省）</h4>
+        <p>
+          2024年版では、凝った問題やクオリティの高い問題を作ろうとするあまり前提条件の説明文が長大化してしまい（「ライバー反応式」など）、問題を解く前に“お勉強”を強いる形になってしまったことが大きな反省点でした。長文を読ませすぎると解く側のモチベーションを削いでしまうため、それ以降の作問では<strong>2〜3行程度の手短な説明と図表だけで直感的に理解できるカジュアルさ</strong>を意識していました。
+        </p>
+
+        <h4>形式美にこだわりすぎず「見やすさ・選びやすさ」を優先</h4>
+        <p>
+          本物の共通テストの体裁（記号や選択肢の並べ方、フォントなど）にこだわりすぎると、どうしても画面上での視認性や回答のしやすさが損なわれてしまいます。そのため、選択肢を横並びに列挙して選びやすくするなど、<strong>あえて形式を崩してでも視認性や解きやすさを優先する</strong>ようにしていました。
+        </p>
+
+        <h4>適正な試験時間（30分前後）</h4>
+        <p>
+          解答想定時間は<strong>30分程度（あるいは20〜25分程度）</strong>がちょうどよいと感じていました。本物の試験のように45分〜60分に設定したり、40分に延ばしたりすると解く負担が大きくなりすぎてしまうため、コンパクトに収めることを心がけていました。
+        </p>
+      </section>
+
+      <!-- 4 -->
+      <section id="sec-4" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 04</span>
+        <h3>「にじさんじ」と「ホロライブ」の特性差への向き合い方</h3>
+        <p>
+          「にじさんじ共通テスト」と「ホロライブ共通テスト」では、グループの構造やファンの受容態勢に合わせて作問のアプローチを変えていました。
+        </p>
+
+        <h4>所属人数と「ファンの知識密度」の違い</h4>
+        <div class="retro-compare">
+          <div class="retro-compare-card is-niji">
+            <h5>にじさんじ</h5>
+            <p>
+              所属人数が100人以上と非常に多いため、ファン全体としてライバー1人あたりに対する知識は比較的「浅く広く」なりがちでした。そのため、わかりやすい特徴や明確な推測要素を前面に出すことを意識していました。
+            </p>
+          </div>
+          <div class="retro-compare-card is-holo">
+            <h5>ホロライブ</h5>
+            <p>
+              所属人数が絞られているぶん、ファンがライバー1人ひとりを深く知っており、「知識の密度」が高くなります。にじさんじと同じ感覚で作ると「みんな知っている簡単すぎる問題」になってしまうため、<strong>もう一歩踏み込んだ詳細な知識や関係性</strong>を問うようにしていました。
+            </p>
+          </div>
+        </div>
+
+        <h4>出題対象ライバーのポリシー（現役タレントへのフォーカス）</h4>
+        <p>
+          原則として「その年の年末（12月31日時点など）に所属している現役タレント」を出題対象としていました。卒業したライバーを出し続けると時間が経つにつれて新規ファンの方には分からなくなってしまうため、現在活動しているタレントにスポットライトを当てるというポリシーを徹底してきました（※特別な例外として、直近の卒業生を含めるために基準日を数日調整した回もありました）。
+        </p>
+      </section>
+
+      <!-- 5 -->
+      <section id="sec-5" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 05</span>
+        <h3>作問者としてのスタンスと運用の工夫</h3>
+
+        <h4>特定の「推し」を作らない（フラットな目線を保つ）</h4>
+        <p>
+          私自身が特定のライバーの強いファン（推し）になってしまうと、そのライバーの問題だけ極端に難しくなったり、逆に関係性の薄いライバーの問題が雑になったり簡単になったりと、公平なバランス感覚が崩れる危険がありました。界隈全体を広くフラットに見渡し、ファン全体の一般的な感覚とズレが生じないようにすることを強く意識していました。
+        </p>
+
+        <h4>配信プレイを想定した設定配慮</h4>
+        <p>
+          VTuberご本人やファンの方がYouTubeなどの生配信で解いてくださることを想定し、Googleフォームのメールアドレス収集・表示設定をオフにしておくなど、プライバシーや配信事故を防ぐための実務的な配慮にも気を付けていました。
+        </p>
+      </section>
+
+      <!-- ================= 後編 ================= -->
+      <h2 class="retro-part-heading">後編：印象深い問題の反省点と作問ロジック</h2>
+
+      <!-- 6 -->
+      <section id="sec-6" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 06</span>
+        <h3>「ライバー反応式」と長文化の罠（2024/にじさんじ）</h3>
+        <p>
+          共通テスト風クイズを制作してきた歴史の中で、私にとって最大の反省期となったのが<strong>2024年版の試験</strong>でした。
+        </p>
+
+        <h4>「クオリティの追求」が生んだ前提条件の肥大化</h4>
+        <p>
+          2024年当時は「本物の共通テストにどれだけ近づけられるか」を重視しており、より凝った面白い問題を作ろうと意気込んだ結果、問題文や前提条件の説明が長大化してしまいました。
+        </p>
+
+        <h4>「ライバー反応式」で強いてしまった“お勉強の時間”</h4>
+        <p>
+          その象徴が、化学反応式をモチーフにした独自の設問「ライバー反応式」です。この問題では、問題を解く前の段階で「ライバー反応式とは何なのか」を理解してもらうための長文説明が必要となり、結果として<strong>「クイズを解く前にお勉強の時間を強いてしまった」</strong>と反省しています。化学の素養があればすんなり入ってくるものの、そうでない方には負担が大きく、ユニット数の多さや最後の引っ掛けも重なって、正答率は18%という非常に厳しい結果になってしまいました。
+        </p>
+
+        <h4>カジュアルさへの方針転換</h4>
+        <p>
+          この年は長文問題や新聞形式の問題なども含めて全体的に文章量が多すぎ、解答の想定時間も40分に延びてしまいました。解く側に強烈なモチベーションを要求してしまい、コンテンツとしての気軽さを損なってしまったという痛恨の反省から、その後の作問では<strong>「説明は2〜3行で済ませる」「理解しようと悩む時間をなるべく削り、直感的に解けるカジュアルさを最優先する」</strong>というスタイルへと完全に舵を切りました。
+        </p>
+
+        <div class="retro-related">
+          <span>関連試験：</span>
+          <a href="explanation.html?exam=nijisanji-2024">第3回 にじさんじ共通テスト（2024）解答・解説</a>
+          <a href="quiz.html?exam=nijisanji-2024">1問1答で解く</a>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section id="sec-7" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 07</span>
+        <h3>「配信時間散布図」の作問ロジック（2026/ホロライブ）</h3>
+        <p>
+          横軸に「配信開始時刻」、縦軸に「配信時間（長さ）」をとった散布図問題は、データから個人の活動スタイルをあぶり出す形式として大変好評をいただきました。
+        </p>
+
+        <h4>思考を混乱させない「段階的導入（3段構え）」</h4>
+        <p>
+          いきなり複雑な散布図を提示すると解く側が戸惑ってしまうため、問題の構成そのものを工夫して段階的に導入していました。
+        </p>
+        <ol class="retro-steps">
+          <li>まず「朝ミオ配信は何時に始まり何時間やるか」という超基礎的な確認小問を挟む。</li>
+          <li>次に「配信枠には開始時刻と長さがある」ことを3つの具体枠で視覚的にイメージしてもらう。</li>
+          <li>そのうえで本命の「4人の散布図比較」へと進める。</li>
+        </ol>
+        <p>
+          このように、<strong>問題を解く流れそのものがグラフのチュートリアルになるよう設計</strong>していました。
+        </p>
+
+        <h4>キャラクター性と特異点（プロット）の合致</h4>
+        <p>
+          散布図をクイズとして成立させるため、極端な特徴を持つメンバーを軸に選定していました。
+        </p>
+        <ul class="retro-points">
+          <li><strong>鷹嶺ルイ</strong>：昼の14時半に明確な点の集中がある（競馬配信をしている人にしか現れない特異点）。</li>
+          <li><strong>角巻わため</strong>：深夜帯の長時間配信にプロットが集中する。</li>
+          <li><strong>ロボ子さん</strong>：全体にパラパラと散らばっており、本人のマイペース・気分屋な活動スタイルがそのままグラフの分布に表れている面白さから採用しました。</li>
+        </ul>
+
+        <h4>「突発・大型企画」がもたらすカタルシス</h4>
+        <p>
+          普段の活動傾向だけでなく、<strong>「短期間だけ行われた誰もが知る大型企画」のデータを紛れ込ませる</strong>手法も取り入れていました。にじさんじ版では普段夕方に配信する不破湊のデータに突如現れる「朝6時のプロット（ラジオ体操企画）」、ホロライブ版では兎田ぺこらや宝鐘マリンのデータに現れる「朝のプロット（ペコマリ体操）」などがその例です。
+        </p>
+        <p>
+          マニアックな知識ではなく、「ファンなら誰もが見たことのある有名な出来事」がグラフの点として現れた瞬間、<strong>「言われてみれば確かにそうだ！」という強い納得感と快感</strong>を味わってもらえるように計算していました。
+        </p>
+
+        <div class="retro-related">
+          <span>関連試験：</span>
+          <a href="explanation.html?exam=hololive-2026">第4回 ホロライブ共通テスト（2026）解答・解説</a>
+          <a href="quiz.html?exam=hololive-2026">1問1答で解く</a>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section id="sec-8" class="retro-chapter">
+        <span class="retro-chapter-num">CHAPTER 08</span>
+        <h3>「文字ランキング」の作問ロジック（2025/にじさんじ）</h3>
+        <p>
+          配信タイトルに使われた特定文字の出現回数を集計した「文字ランキング」は、私自身<strong>「過去最高の出来」「もうこれ以上の良問は作れないと思わされた奇跡」</strong>と自負している大問です。
+        </p>
+
+        <h4>指標の枯渇から生まれたブレイクスルー</h4>
+        <p>
+          円グラフ、開始時間、長時間配信など、配信データを使ったクイズをやり尽くしてしまい、「もう数える指標がない」と行き詰まっていました。そんな中で配信タイトル一覧を眺めていて、「いっそ文字そのものを数えてみよう」と思いついたのが始まりです。
+        </p>
+
+        <h4>集計の手間ではなく「クイズの構成」に費やした膨大な時間</h4>
+        <p>
+          よく「全配信から文字を数え上げるのが大変だったのでは」と驚かれますが、集計自体はスプレッドシートの関数やスクリプトを使って一瞬で処理していました。本当に膨大な時間（各大問に数十時間）を費やしたのは、<strong>「五十音すべてのランキング表をじっと眺め、推測可能なクイズとして美しく成立する組み合わせを見つけ出す作業」</strong>のほうでした。
+        </p>
+
+        <h4>「雀（すずめ）」という奇跡の発見</h4>
+        <p>
+          この大問を象徴するのが「雀」という漢字のランキングです。当初は麻雀配信が多いライバー（ルイス・キャミーなど）が上位に来るだろうと想定して集計してみたところ、<strong>名前に「雀」の文字が含まれるライバー（渡会雲雀）が1位になる</strong>という予想外の事実を発見しました。「漢字一文字から配信ジャンルを追う頭」になっている解答者に対して、「名前に含まれているから上位に来る」という盲点を突く構造に気づいた瞬間、この「雀」を大問全体のクライマックスに据えることを決めました。
+        </p>
+
+        <h4>初手でルールを提示し、余計な説明を削る</h4>
+        <p>
+          2024年の反省を生かし、この大問では冒頭で例示を交えて集計ルールを一度にすべて説明しきっていました。以降の小問では新たな長文説明を一切挟まず、ランキング表の提示と設問だけに絞ることで、高いゲーム性とテンポの良さを両立させることができました。
+        </p>
+
+        <div class="retro-related">
+          <span>関連試験：</span>
+          <a href="explanation.html?exam=nijisanji-2025">第4回 にじさんじ共通テスト（2025）解答・解説</a>
+          <a href="quiz.html?exam=nijisanji-2025">1問1答で解く</a>
+        </div>
+      </section>
+
+      <!-- まとめ -->
+      <section class="retro-closing">
+        <p>
+          こうして振り返ってみると、失敗から学んだ「カジュアルさへの回帰」と、データを徹底的に眺める中で見つけ出した「ファン共通の記憶との結びつけ」が、これまでの共通テスト風クイズを支えてきたのだと改めて実感しています。<br>
+          これまで受験してくださった皆さま、配信で取り上げてくださったライバー・ホロメンの皆さま、本当にありがとうございました。各回の過去問は引き続き本サイトで遊べますので、ぜひ解説や1問1答とあわせてお楽しみください。
+        </p>
+        <div class="retro-closing-links">
+          <a href="nijisanji.html" class="btn btn-outline btn-inline">にじさんじ共通テスト一覧</a>
+          <a href="hololive.html" class="btn btn-outline btn-inline">ホロライブ共通テスト一覧</a>
+          <a href="quiz.html" class="btn btn-outline btn-inline">1問1答で遊ぶ</a>
+          <a href="explanation.html" class="btn btn-outline btn-inline">解答・解説を見る</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="footer-label">note ：</span>
+        <a href="https://note.com/yamata0921" target="_blank" rel="noopener noreferrer">https://note.com/yamata0921</a>
+      </div>
+      <div class="footer-row">
+        <span class="footer-label">X　　：</span>
+        <a href="https://x.com/Yamata0921" target="_blank" rel="noopener noreferrer">x.com/Yamata0921</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+</body>
+</html>
