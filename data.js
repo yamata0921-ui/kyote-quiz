@@ -10,6 +10,7 @@ const EXAMS = [
     series: "nijisanji",
     category: "main",
     title: "第5回 にじさんじ共通テスト",
+    badges: [{ label: "分布データ有", type: "stats" }],
     image: "images/nijisanji-2026.png",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe0zAT-xDdBYhBjayMK4fa5vhpa47jo1EBWIuiEX5c0hnvVyA/viewform",
     postUrl: "https://x.com/Yamata0921/status/2012482899539599484",
@@ -27,6 +28,7 @@ const EXAMS = [
     series: "nijisanji",
     category: "main",
     title: "第4回 にじさんじ共通テスト",
+    badges: [{ label: "分布データ有", type: "stats" }],
     image: "images/nijisanji-2025.png",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdPMgYB5VN87IOnRwU4FKbMEA2WFMBwvz-DYJjAejlZhJUqmw/viewform",
     postUrl: "https://x.com/Yamata0921/status/1880590365159510314",
@@ -44,6 +46,7 @@ const EXAMS = [
     series: "nijisanji",
     category: "main",
     title: "第3回 にじさんじ共通テスト",
+    badges: [{ label: "分布データ有", type: "stats" }],
     image: "images/nijisanji-2024.png",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdWOLZajCpUXhSlxvb9geBla9Qk9qaiE00vrtf1CqhILlZiBg/viewform",
     postUrl: "https://x.com/Yamata0921/status/1746127764439371841",
@@ -129,7 +132,10 @@ const EXAMS = [
     series: "nijisanji",
     category: "extra",
     title: "にじさんじ共通テスト 模試",
-    badge: "各問に作者コメント有",
+    badges: [
+      { label: "分布データ有", type: "stats" },
+      { label: "作者コメント有", type: "comment" }
+    ],
     image: "images/nijisanji-moshi.png",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScnYxxwrQTSKIwwnllqdEF34DX4qcPekGFVFIbxLN5bg1PMKw/viewform",
     postUrl: "https://x.com/Yamata0921/status/1946171062708011494",
@@ -149,6 +155,7 @@ const EXAMS = [
     series: "hololive",
     category: "main",
     title: "第4回 ホロライブ共通テスト",
+    badges: [{ label: "分布データ有", type: "stats" }],
     image: "images/hololive-2026.png",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdtOM1XKxSkjkcAstkvOOr9-SaZADfSoMR-vL8mrxYXbB0Esw/viewform",
     postUrl: "https://x.com/Yamata0921/status/2012501586803638308",
@@ -166,6 +173,7 @@ const EXAMS = [
     series: "hololive",
     category: "main",
     title: "第3回 ホロライブ共通テスト",
+    badges: [{ label: "分布データ有", type: "stats" }],
     image: "images/hololive-2025.png",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfCSfUhrDNTPNJrFes6aWon4aZkT16pTYT0WetLLML1eWtONQ/viewform",
     postUrl: "https://x.com/Yamata0921/status/1880619295463690389",
@@ -183,6 +191,7 @@ const EXAMS = [
     series: "hololive",
     category: "main",
     title: "第2回 ホロライブ共通テスト",
+    badges: [{ label: "分布データ有", type: "stats" }],
     image: "images/hololive-2024.png",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScU-c-kw6N3PLfSE1xsYm4ztAbTc3lkPXekFsHFTLJP0Uf-eQ/viewform",
     postUrl: "https://x.com/Yamata0921/status/1746462113579819078",
@@ -220,14 +229,29 @@ const QUIZ_ENABLED_IDS = new Set([
   "hololive-2026", "hololive-2025", "hololive-2024", "hololive-2023"
 ]);
 
+// 共通：サムネイル右上バッジHTML生成ヘルパー
+function renderExamBadges(exam) {
+  const list = Array.isArray(exam.badges)
+    ? exam.badges
+    : exam.badge
+      ? [{ label: exam.badge, type: "comment" }]
+      : [];
+  if (!list.length) return "";
+  const items = list
+    .map((b) => {
+      const cls = b.type === "stats" ? "exam-badge is-stats" : "exam-badge";
+      return `<span class="${cls}">${b.label}</span>`;
+    })
+    .join("");
+  return `<div class="exam-badges">${items}</div>`;
+}
+
 // 共通：試験カードHTML生成ヘルパー
 function renderExamCard(exam) {
   const quizBtnHtml = QUIZ_ENABLED_IDS.has(exam.id)
     ? `<a class="btn btn-accent" href="quiz.html?exam=${encodeURIComponent(exam.id)}">ページ内で解く（1問1答）</a>`
     : "";
-  const badgeHtml = exam.badge
-    ? `<span class="exam-badge">${exam.badge}</span>`
-    : "";
+  const badgeHtml = renderExamBadges(exam);
   return `
     <article class="exam-card">
       <div class="exam-thumb">
